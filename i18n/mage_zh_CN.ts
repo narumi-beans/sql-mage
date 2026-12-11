@@ -194,6 +194,10 @@
         <source>データベース内を検索…</source>
         <translation>在数据库中搜索…</translation>
     </message>
+    <message>
+        <source>使い方</source>
+        <translation>使用说明</translation>
+    </message>
 </context>
 <context>
     <name>CompletionPopup</name>
@@ -625,6 +629,85 @@ ERROR %4: %5
     <message>
         <source>置換を隠す</source>
         <translation>隐藏替换</translation>
+    </message>
+</context>
+<context>
+    <name>HelpDialog</name>
+    <message>
+        <source>はじめに</source>
+        <translation>快速上手</translation>
+    </message>
+    <message>
+        <source>MAGE は MySQL・MariaDB・PostgreSQL・SQL Server・SQLite をつなぐクライアントです。接続一覧で接続先を登録し、開いたウィンドウで SQL を書いて実行します。</source>
+        <translation>MAGE 是面向 MySQL、MariaDB、PostgreSQL、SQL Server 和 SQLite 的客户端。在连接列表中登记连接，然后在打开的窗口中编写并执行 SQL。</translation>
+    </message>
+    <message>
+        <source>新規接続を登録する</source>
+        <translation>登记新连接</translation>
+    </message>
+    <message>
+        <source>接続中のデータベースを選んで開く</source>
+        <translation>选择并打开当前连接的数据库</translation>
+    </message>
+    <message>
+        <source>SQL を書く・実行する</source>
+        <translation>编写与执行 SQL</translation>
+    </message>
+    <message>
+        <source>カーソル位置の文を実行する</source>
+        <translation>执行光标所在的语句</translation>
+    </message>
+    <message>
+        <source>エディタの文をすべて実行する</source>
+        <translation>执行编辑器中的全部语句</translation>
+    </message>
+    <message>
+        <source>テーブル名・列名・キーワードを補完する</source>
+        <translation>补全表名、列名和关键字</translation>
+    </message>
+    <message>
+        <source>エディタ内を検索する</source>
+        <translation>在编辑器内搜索</translation>
+    </message>
+    <message>
+        <source>新しいクエリタブを開く</source>
+        <translation>打开新的查询标签页</translation>
+    </message>
+    <message>
+        <source>探す・見る</source>
+        <translation>查找与浏览</translation>
+    </message>
+    <message>
+        <source>テーブルや保存済みクエリをすばやく開く（クイックオープン）</source>
+        <translation>快速打开表或已保存的查询（快速打开）</translation>
+    </message>
+    <message>
+        <source>ツール メニュー</source>
+        <translation>工具菜单</translation>
+    </message>
+    <message>
+        <source>データベース内の検索、プロセス一覧</source>
+        <translation>搜索整个数据库、进程列表</translation>
+    </message>
+    <message>
+        <source>左ペインで選んだ項目の名前を変更する</source>
+        <translation>重命名左侧窗格中选中的项目</translation>
+    </message>
+    <message>
+        <source>見た目と設定</source>
+        <translation>外观与设置</translation>
+    </message>
+    <message>
+        <source>テーマ（ライト／ダーク）は 表示 メニューで切り替えます。設定では、フッターに Narumi ちゃんを表示するかどうかも選べます。フッターでは、時間帯や SQL の結果に合わせて Narumi ちゃんがいろいろな動きをします。</source>
+        <translation>可在“视图”菜单中切换主题（浅色/深色）。在设置中还可以选择是否在页脚显示 Narumi。她会根据时间段和 SQL 的执行结果做出各种动作。</translation>
+    </message>
+    <message>
+        <source>設定を開く</source>
+        <translation>打开设置</translation>
+    </message>
+    <message>
+        <source>使い方</source>
+        <translation>使用说明</translation>
     </message>
 </context>
 <context>
