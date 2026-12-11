@@ -72,7 +72,7 @@
 
   <!-- Every published version needs an entry here. cmake/PackagingLinux.cmake stops the build when the current version has none. -->
   <releases>
-    <release version="0.1.0" date="2026-12-04">
+    <release version="0.1.0" date="2026-12-11">
       <description>
         <p>First public release.</p>
       </description>
