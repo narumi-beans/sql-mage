@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>@MAGE_APP_ID@</id>
+  <launchable type="desktop-id">@MAGE_APP_ID@.desktop</launchable>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+
+  <name>MAGE</name>
+  <summary>Browse and edit MySQL databases</summary>
+  <summary xml:lang="ja">MySQL データベースの閲覧と編集</summary>
+  <summary xml:lang="zh-CN">浏览和编辑 MySQL 数据库</summary>
+  <summary xml:lang="es">Explorar y editar bases de datos MySQL</summary>
+  <summary xml:lang="ko">MySQL 데이터베이스 탐색 및 편집</summary>
+  <summary xml:lang="pt-BR">Navegar e editar bancos de dados MySQL</summary>
+
+  <developer id="io.github.narumi_beans">
+    <name>narumi-beans</name>
+  </developer>
+
+  <description>
+    <p>MAGE is a desktop client for MySQL and MariaDB servers. It connects directly or through an SSH tunnel.</p>
+    <p xml:lang="ja">MAGE は MySQL と MariaDB のサーバーに接続するデスクトップクライアントです。直接、または SSH トンネル経由で接続します。</p>
+    <p xml:lang="zh-CN">MAGE 是用于 MySQL 和 MariaDB 服务器的桌面客户端，可以直接连接，也可以通过 SSH 隧道连接。</p>
+    <p xml:lang="es">MAGE es un cliente de escritorio para servidores MySQL y MariaDB. Se conecta directamente o a través de un túnel SSH.</p>
+    <p xml:lang="ko">MAGE은 MySQL 및 MariaDB 서버용 데스크톱 클라이언트입니다. 직접 연결하거나 SSH 터널을 통해 연결합니다.</p>
+    <p xml:lang="pt-BR">MAGE é um cliente de desktop para servidores MySQL e MariaDB. Ele se conecta diretamente ou por um túnel SSH.</p>
+    <p>You can browse databases and tables, filter and edit rows, review the pending changes before you commit them, and run SQL in an editor that keeps your saved queries and history for each connection.</p>
+    <p xml:lang="ja">データベースとテーブルの閲覧、行の絞り込みと編集、コミット前の変更内容の確認ができます。SQL エディターは、保存したクエリと実行履歴を接続ごとに保持します。</p>
+    <p xml:lang="zh-CN">您可以浏览数据库和表、筛选和编辑行，并在提交前检查待提交的更改。SQL 编辑器会为每个连接保留已保存的查询和执行历史。</p>
+    <p xml:lang="es">Puede explorar bases de datos y tablas, filtrar y editar filas, y revisar los cambios pendientes antes de confirmarlos. El editor de SQL guarda las consultas y el historial de cada conexión.</p>
+    <p xml:lang="ko">데이터베이스와 테이블을 탐색하고, 행을 필터링하고 편집하며, 커밋하기 전에 보류 중인 변경 사항을 검토할 수 있습니다. SQL 편집기는 연결별로 저장한 쿼리와 실행 기록을 보관합니다.</p>
+    <p xml:lang="pt-BR">Você pode navegar por bancos de dados e tabelas, filtrar e editar linhas e revisar as alterações pendentes antes de confirmá-las. O editor de SQL mantém as consultas salvas e o histórico de cada conexão.</p>
+  </description>
+
+  <categories>
+    <category>Development</category>
+    <category>Database</category>
+  </categories>
+  <keywords>
+    <keyword>mysql</keyword>
+    <keyword>mariadb</keyword>
+    <keyword>sql</keyword>
+    <keyword>database</keyword>
+  </keywords>
+
+  <url type="homepage">@MAGE_HOMEPAGE@</url>
+  <url type="bugtracker">@MAGE_HOMEPAGE@/issues</url>
+  <url type="vcs-browser">@MAGE_HOMEPAGE@</url>
+
+  <!--
+    PLACEHOLDER, required before the Flathub submission: Flathub rejects an application
+    without a screenshot. Take the screenshots, commit them, replace the URL with the
+    raw URL of a tagged commit, and move this block out of the comment.
+
+  <screenshots>
+    <screenshot type="default">
+      <caption>A table with pending edits</caption>
+      <image>https://raw.githubusercontent.com/narumi-beans/mage/vX.Y.Z/docs/screenshots/table.png</image>
+    </screenshot>
+  </screenshots>
+  -->
+
+  <content_rating type="oars-1.1"/>
+
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+  </supports>
+  <requires>
+    <display_length compare="ge">768</display_length>
+  </requires>
+
+  <!-- Every published version needs an entry here. cmake/PackagingLinux.cmake stops the build when the current version has none. -->
+  <releases>
+    <release version="0.1.0" date="2026-12-04">
+      <description>
+        <p>First public release.</p>
+      </description>
+    </release>
+  </releases>
+</component>

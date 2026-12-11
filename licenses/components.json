@@ -1,0 +1,54 @@
+{
+  "_comment": "What a MAGE binary ships and under which licence. Read by the ライセンス window (embedded under :/licenses) and by packaging. Files are relative to this directory, except LICENSE, which is the file at the top of the repository. The licence texts are verbatim copies from each project; do not edit them.",
+  "components": [
+    {
+      "name": "MAGE",
+      "license": "MIT",
+      "files": ["LICENSE"]
+    },
+    {
+      "name": "Qt",
+      "license": "LGPL-3.0-only",
+      "note": "MAGE uses the Qt framework (https://www.qt.io) under the GNU Lesser General Public License version 3. The Qt libraries are used unmodified and are linked dynamically: they ship as separate shared libraries (frameworks on macOS) next to the MAGE executable, and you may replace them with your own build of a compatible Qt 6 version. The exact Qt version in use is shown in the About window. The complete Qt source code is available from https://download.qt.io/official_releases/qt/ and https://code.qt.io/. The LGPL text below is followed by the GNU General Public License version 3, which it incorporates by reference.",
+      "files": ["Qt-LGPL-3.0-only.txt", "Qt-GPL-3.0-only.txt"]
+    },
+    {
+      "name": "MariaDB Connector/C",
+      "license": "LGPL-2.1",
+      "note": "MAGE talks to the database server through MariaDB Connector/C under the GNU Lesser General Public License version 2.1. The library is used unmodified and is built as a separate shared library (libmariadb) that ships next to the MAGE executable, so you may replace it with your own build. The version in use is shown in the About window. Its source code is available from https://github.com/mariadb-corporation/mariadb-connector-c.",
+      "files": ["MariaDB-Connector-C-LGPL-2.1.txt"]
+    },
+    {
+      "name": "FreeTDS",
+      "license": "LGPL-2.0-or-later",
+      "platforms": ["macos", "linux"],
+      "note": "MAGE talks to Microsoft SQL Server through FreeTDS under the GNU Library General Public License version 2 or later. The library is used unmodified and is built as a separate shared library (libsybdb) that ships next to the MAGE executable, so you may replace it with your own build. The version in use is shown in the About window. Its source code is available from https://github.com/FreeTDS/freetds.",
+      "files": ["FreeTDS-LGPL-2.0.txt"]
+    },
+    {
+      "name": "QtKeychain",
+      "license": "BSD-3-Clause",
+      "note": "QtKeychain (https://github.com/frankosterfeld/qtkeychain) is linked statically. It gives access to the operating system's credential store.",
+      "files": ["QtKeychain-BSD-3-Clause.txt"]
+    },
+    {
+      "name": "SQLite",
+      "license": "blessing",
+      "note": "SQLite (https://sqlite.org) is in the public domain and is compiled into MAGE. It opens SQLite database files.",
+      "files": ["SQLite-blessing.txt"]
+    },
+    {
+      "name": "OpenSSL",
+      "license": "Apache-2.0",
+      "platforms": ["macos", "linux"],
+      "note": "The macOS and Linux packages bundle the OpenSSL libraries (https://www.openssl.org) that MariaDB Connector/C uses for TLS. The Windows build uses the system's Schannel instead.",
+      "files": ["OpenSSL-Apache-2.0.txt"]
+    },
+    {
+      "name": "zlib",
+      "license": "Zlib",
+      "note": "zlib (https://zlib.net) is compiled into MariaDB Connector/C.",
+      "files": ["zlib-LICENSE.txt"]
+    }
+  ]
+}

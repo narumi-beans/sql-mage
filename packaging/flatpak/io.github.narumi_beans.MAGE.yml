@@ -1,0 +1,59 @@
+# Flatpak manifest. Build and install it locally:
+#   flatpak-builder --user --install --force-clean --install-deps-from=flathub \
+#       build-flatpak packaging/flatpak/io.github.narumi_beans.MAGE.yml
+# docs/RELEASING.md lists what changes in the copy that goes to Flathub.
+app-id: io.github.narumi_beans.MAGE
+runtime: org.kde.Platform
+runtime-version: '6.11'
+sdk: org.kde.Sdk
+command: mage
+
+finish-args:
+  # MySQL servers and SSH hosts.
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  # X11 shared memory.
+  - --share=ipc
+  # Keys held by the ssh-agent of the session.
+  - --socket=ssh-auth
+  # The "OS credential store" setting keeps passwords in the Secret Service of the session.
+  - --talk-name=org.freedesktop.secrets
+  # The ssh client of the runtime reads the user's keys and ~/.ssh/config. It may only read
+  # them. The one file it writes is known_hosts: without write access ssh still connects to
+  # a new host, but cannot record the host key, so a changed key would go unnoticed later.
+  - --filesystem=~/.ssh:ro
+  - --filesystem=~/.ssh/known_hosts
+
+modules:
+  - name: mage
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=RelWithDebInfo
+      - -DMAGE_BUILD_TESTS=OFF
+      # The build has no network. Every FetchContent dependency of CMakeLists.txt needs a
+      # source below and a FETCHCONTENT_SOURCE_DIR_<NAME> option here.
+      - -DFETCHCONTENT_FULLY_DISCONNECTED=ON
+      - -DFETCHCONTENT_SOURCE_DIR_MARIADB_CONNECTOR_C=/run/build/mage/deps/mariadb-connector-c
+      - -DFETCHCONTENT_SOURCE_DIR_QTKEYCHAIN=/run/build/mage/deps/qtkeychain
+      # FreeTDS is built from a git checkout it makes itself, which needs the network.
+      - -DMAGE_SQLSERVER=OFF
+    sources:
+      - type: dir
+        path: ../..
+        skip:
+          - build
+          - build-linux
+          - build-flatpak
+          - .flatpak-builder
+          - UImock
+      - type: git
+        url: https://github.com/mariadb-corporation/mariadb-connector-c.git
+        tag: v3.4.11
+        commit: be67a4fc1e0493913732df90e562f122bff9dfe3
+        dest: deps/mariadb-connector-c
+      - type: git
+        url: https://github.com/frankosterfeld/qtkeychain.git
+        tag: 0.18.0
+        commit: e86bc3cbb50b172be61ed857803a372412b6ad85
+        dest: deps/qtkeychain

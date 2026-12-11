@@ -1,0 +1,23 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=MAGE
+GenericName=MySQL Client
+GenericName[ja]=MySQL クライアント
+GenericName[zh_CN]=MySQL 客户端
+GenericName[es]=Cliente de MySQL
+GenericName[ko]=MySQL 클라이언트
+GenericName[pt_BR]=Cliente MySQL
+Comment=Browse and edit MySQL and MariaDB databases
+Comment[ja]=MySQL と MariaDB のデータベースを閲覧、編集する
+Comment[zh_CN]=浏览和编辑 MySQL 与 MariaDB 数据库
+Comment[es]=Explorar y editar bases de datos MySQL y MariaDB
+Comment[ko]=MySQL 및 MariaDB 데이터베이스 탐색 및 편집
+Comment[pt_BR]=Navegar e editar bancos de dados MySQL e MariaDB
+Exec=mage
+Icon=@MAGE_APP_ID@
+Terminal=false
+Categories=Development;Database;
+Keywords=mysql;mariadb;sql;database;query;
+StartupNotify=true
+StartupWMClass=mage

@@ -1,0 +1,6 @@
+build*/
+.git/
+.audit/
+.claude/
+.ssh-test/
+.flatpak-builder/

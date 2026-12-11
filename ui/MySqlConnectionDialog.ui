@@ -1,0 +1,796 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MySqlConnectionDialog</class>
+ <widget class="QDialog" name="MySqlConnectionDialog">
+  <property name="windowTitle">
+   <string>MySQL 接続</string>
+  </property>
+  <property name="modal">
+   <bool>true</bool>
+  </property>
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>520</width>
+    <height>780</height>
+   </rect>
+  </property>
+  <layout class="QVBoxLayout" name="rootLayout">
+   <property name="spacing">
+    <number>0</number>
+   </property>
+   <property name="leftMargin">
+    <number>0</number>
+   </property>
+   <property name="topMargin">
+    <number>0</number>
+   </property>
+   <property name="rightMargin">
+    <number>0</number>
+   </property>
+   <property name="bottomMargin">
+    <number>0</number>
+   </property>
+   <item>
+    <widget class="QScrollArea" name="scrollArea">
+     <property name="widgetResizable">
+      <bool>true</bool>
+     </property>
+     <property name="frameShape">
+      <enum>QFrame::NoFrame</enum>
+     </property>
+     <widget class="QWidget" name="scrollContents">
+      <layout class="QVBoxLayout" name="scrollLayout">
+       <property name="spacing">
+        <number>12</number>
+       </property>
+       <property name="leftMargin">
+        <number>16</number>
+       </property>
+       <property name="topMargin">
+        <number>14</number>
+       </property>
+       <property name="rightMargin">
+        <number>16</number>
+       </property>
+       <property name="bottomMargin">
+        <number>14</number>
+       </property>
+       <item>
+        <widget class="QLabel" name="titleLabel">
+         <property name="text">
+          <string>MySQL 接続の新規登録</string>
+         </property>
+         <property name="role" stdset="0">
+          <string notr="true">title</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QFrame" name="basicGroup">
+         <property name="frameShape">
+          <enum>QFrame::NoFrame</enum>
+         </property>
+         <property name="role" stdset="0">
+          <string notr="true">group</string>
+         </property>
+         <layout class="QGridLayout" name="basicGroupLayout">
+          <property name="horizontalSpacing">
+           <number>10</number>
+          </property>
+          <property name="verticalSpacing">
+           <number>10</number>
+          </property>
+          <property name="leftMargin">
+           <number>12</number>
+          </property>
+          <property name="topMargin">
+           <number>12</number>
+          </property>
+          <property name="rightMargin">
+           <number>12</number>
+          </property>
+          <property name="bottomMargin">
+           <number>12</number>
+          </property>
+          <item row="0" column="0">
+           <widget class="QLabel" name="nameLabel">
+            <property name="text">
+             <string>名前</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignRight|Qt::AlignVCenter</set>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1" colspan="3">
+           <widget class="QLineEdit" name="nameEdit">
+            <property name="placeholderText">
+             <string>一覧に表示する名前</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="labelLabel">
+            <property name="text">
+             <string>ラベル</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignRight|Qt::AlignVCenter</set>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1" colspan="3">
+           <layout class="QHBoxLayout" name="labelButtonsLayout">
+            <property name="spacing">
+             <number>6</number>
+            </property>
+            <item>
+             <widget class="QToolButton" name="labelLocalButton">
+              <property name="text">
+               <string>Local</string>
+              </property>
+              <property name="checkable">
+               <bool>true</bool>
+              </property>
+              <property name="checked">
+               <bool>true</bool>
+              </property>
+              <attribute name="buttonGroup">
+               <string notr="true">labelGroup</string>
+              </attribute>
+              <property name="accessibleName">
+               <string>ラベル: Local</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QToolButton" name="labelDevelopmentButton">
+              <property name="text">
+               <string>Development</string>
+              </property>
+              <property name="checkable">
+               <bool>true</bool>
+              </property>
+              <attribute name="buttonGroup">
+               <string notr="true">labelGroup</string>
+              </attribute>
+              <property name="accessibleName">
+               <string>ラベル: Development</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QToolButton" name="labelStagingButton">
+              <property name="text">
+               <string>Staging</string>
+              </property>
+              <property name="checkable">
+               <bool>true</bool>
+              </property>
+              <attribute name="buttonGroup">
+               <string notr="true">labelGroup</string>
+              </attribute>
+              <property name="accessibleName">
+               <string>ラベル: Staging</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QToolButton" name="labelProductionButton">
+              <property name="text">
+               <string>Production</string>
+              </property>
+              <property name="checkable">
+               <bool>true</bool>
+              </property>
+              <attribute name="buttonGroup">
+               <string notr="true">labelGroup</string>
+              </attribute>
+              <property name="accessibleName">
+               <string>ラベル: Production</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="labelSpacer">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>0</width>
+                <height>0</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QFrame" name="connectionGroup">
+         <property name="frameShape">
+          <enum>QFrame::NoFrame</enum>
+         </property>
+         <property name="role" stdset="0">
+          <string notr="true">group</string>
+         </property>
+         <layout class="QGridLayout" name="connectionGroupLayout">
+          <property name="horizontalSpacing">
+           <number>10</number>
+          </property>
+          <property name="verticalSpacing">
+           <number>10</number>
+          </property>
+          <property name="leftMargin">
+           <number>12</number>
+          </property>
+          <property name="topMargin">
+           <number>12</number>
+          </property>
+          <property name="rightMargin">
+           <number>12</number>
+          </property>
+          <property name="bottomMargin">
+           <number>12</number>
+          </property>
+          <item row="0" column="0">
+           <widget class="QComboBox" name="hostTypeCombo">
+            <item>
+             <property name="text">
+              <string>Host/IP</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Socket</string>
+             </property>
+            </item>
+            <property name="accessibleName">
+             <string>接続方式</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QLineEdit" name="hostEdit">
+            <property name="placeholderText">
+             <string>127.0.0.1</string>
+            </property>
+            <property name="mono" stdset="0">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="2">
+           <widget class="QLabel" name="portLabel">
+            <property name="text">
+             <string>ポート</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignRight|Qt::AlignVCenter</set>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="3">
+           <widget class="QLineEdit" name="portEdit">
+            <property name="placeholderText">
+             <string>3306</string>
+            </property>
+            <property name="maximumSize">
+             <size>
+              <width>76</width>
+              <height>16777215</height>
+             </size>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="userLabel">
+            <property name="text">
+             <string>ユーザー</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignRight|Qt::AlignVCenter</set>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1" colspan="3">
+           <widget class="QLineEdit" name="userEdit">
+            <property name="placeholderText">
+             <string>ユーザー名</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="0">
+           <widget class="QLabel" name="passwordLabel">
+            <property name="text">
+             <string>パスワード</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignRight|Qt::AlignVCenter</set>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="1" colspan="3">
+           <widget class="QLineEdit" name="passwordEdit">
+            <property name="placeholderText">
+             <string>パスワード</string>
+            </property>
+            <property name="echoMode">
+             <enum>QLineEdit::Password</enum>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="0">
+           <widget class="QLabel" name="databaseLabel">
+            <property name="text">
+             <string>データベース</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignRight|Qt::AlignVCenter</set>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="1" colspan="3">
+           <widget class="QLineEdit" name="databaseEdit">
+            <property name="placeholderText">
+             <string>データベース名</string>
+            </property>
+           </widget>
+          </item>
+          <item row="4" column="0">
+           <widget class="QLabel" name="sslModeLabel">
+            <property name="text">
+             <string>SSL モード</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignRight|Qt::AlignVCenter</set>
+            </property>
+           </widget>
+          </item>
+          <item row="4" column="1" colspan="3">
+           <widget class="QComboBox" name="sslModeCombo">
+            <item>
+             <property name="text">
+              <string>PREFERRED</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>DISABLED</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>REQUIRED</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>VERIFY_CA</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>VERIFY_IDENTITY</string>
+             </property>
+            </item>
+            <property name="accessibleName">
+             <string>SSL モード</string>
+            </property>
+           </widget>
+          </item>
+          <item row="5" column="0">
+           <widget class="QLabel" name="sslKeysLabel">
+            <property name="text">
+             <string>SSL 鍵</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignRight|Qt::AlignVCenter</set>
+            </property>
+           </widget>
+          </item>
+          <item row="5" column="1" colspan="3">
+           <layout class="QHBoxLayout" name="sslKeysLayout">
+            <property name="spacing">
+             <number>6</number>
+            </property>
+            <item>
+             <widget class="QPushButton" name="sslKeyButton">
+              <property name="text">
+               <string>Key…</string>
+              </property>
+              <property name="autoDefault">
+               <bool>false</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="sslCertButton">
+              <property name="text">
+               <string>Cert…</string>
+              </property>
+              <property name="autoDefault">
+               <bool>false</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="sslCaButton">
+              <property name="text">
+               <string>CA Cert…</string>
+              </property>
+              <property name="autoDefault">
+               <bool>false</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QToolButton" name="sslClearButton">
+              <property name="text">
+               <string>−</string>
+              </property>
+              <property name="toolTip">
+               <string>SSL 鍵をクリア</string>
+              </property>
+              <property name="accessibleName">
+               <string>SSL 鍵をクリア</string>
+              </property>
+              <property name="minimumSize">
+               <size>
+                <width>28</width>
+                <height>26</height>
+               </size>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="sshHeaderLayout">
+         <property name="spacing">
+          <number>6</number>
+         </property>
+         <item>
+          <widget class="QPushButton" name="sshToggleButton">
+           <property name="text">
+            <string>SSH 経由で接続</string>
+           </property>
+           <property name="checkable">
+            <bool>true</bool>
+           </property>
+           <property name="checked">
+            <bool>true</bool>
+           </property>
+           <property name="autoDefault">
+            <bool>false</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QComboBox" name="sshVersionCombo">
+           <item>
+            <property name="text">
+             <string>SSH 0.11</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>SSH 0.12</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>SSH 0.9.5</string>
+            </property>
+           </item>
+           <property name="accessibleName">
+            <string>SSH ライブラリのバージョン</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="sshHeaderSpacer">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>0</width>
+             <height>0</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QFrame" name="sshGroup">
+         <property name="frameShape">
+          <enum>QFrame::NoFrame</enum>
+         </property>
+         <property name="role" stdset="0">
+          <string notr="true">group</string>
+         </property>
+         <layout class="QGridLayout" name="sshGroupLayout">
+          <property name="horizontalSpacing">
+           <number>10</number>
+          </property>
+          <property name="verticalSpacing">
+           <number>10</number>
+          </property>
+          <property name="leftMargin">
+           <number>12</number>
+          </property>
+          <property name="topMargin">
+           <number>12</number>
+          </property>
+          <property name="rightMargin">
+           <number>12</number>
+          </property>
+          <property name="bottomMargin">
+           <number>12</number>
+          </property>
+          <item row="0" column="0">
+           <widget class="QLabel" name="sshHostLabel">
+            <property name="text">
+             <string>サーバー</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignRight|Qt::AlignVCenter</set>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QLineEdit" name="sshHostEdit">
+            <property name="placeholderText">
+             <string>bastion.example.com</string>
+            </property>
+            <property name="mono" stdset="0">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="2">
+           <widget class="QLabel" name="sshPortLabel">
+            <property name="text">
+             <string>ポート</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignRight|Qt::AlignVCenter</set>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="3">
+           <widget class="QLineEdit" name="sshPortEdit">
+            <property name="placeholderText">
+             <string>22</string>
+            </property>
+            <property name="maximumSize">
+             <size>
+              <width>76</width>
+              <height>16777215</height>
+             </size>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="sshUserLabel">
+            <property name="text">
+             <string>ユーザー</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignRight|Qt::AlignVCenter</set>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1" colspan="3">
+           <widget class="QLineEdit" name="sshUserEdit">
+            <property name="placeholderText">
+             <string>ユーザー名</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="0">
+           <widget class="QLabel" name="sshPasswordLabel">
+            <property name="text">
+             <string>パスワード</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignRight|Qt::AlignVCenter</set>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="1" colspan="3">
+           <widget class="QLineEdit" name="sshPasswordEdit">
+            <property name="placeholderText">
+             <string>パスワード</string>
+            </property>
+            <property name="echoMode">
+             <enum>QLineEdit::Password</enum>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="1" colspan="3">
+           <layout class="QVBoxLayout" name="sshKeyColumn">
+            <property name="spacing">
+             <number>4</number>
+            </property>
+            <item>
+             <layout class="QHBoxLayout" name="sshKeyRow">
+              <property name="spacing">
+               <number>6</number>
+              </property>
+              <item>
+               <widget class="QCheckBox" name="sshUseKeyCheck">
+                <property name="text">
+                 <string>SSH 鍵を使う</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QPushButton" name="sshKeyButton">
+                <property name="text">
+                 <string>秘密鍵を読み込む…</string>
+                </property>
+                <property name="enabled">
+                 <bool>false</bool>
+                </property>
+                <property name="autoDefault">
+                 <bool>false</bool>
+                </property>
+                <property name="sizePolicy">
+                 <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+                  <horstretch>0</horstretch>
+                  <verstretch>0</verstretch>
+                 </sizepolicy>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QToolButton" name="sshKeyClearButton">
+                <property name="text">
+                 <string>−</string>
+                </property>
+                <property name="toolTip">
+                 <string>秘密鍵をクリア</string>
+                </property>
+                <property name="accessibleName">
+                 <string>秘密鍵をクリア</string>
+                </property>
+                <property name="minimumSize">
+                 <size>
+                  <width>28</width>
+                  <height>26</height>
+                 </size>
+                </property>
+                <property name="enabled">
+                 <bool>false</bool>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <widget class="QLabel" name="sshHintLabel">
+              <property name="text">
+               <string>秘密鍵が空の場合は ~/.ssh/config の設定を使います</string>
+              </property>
+              <property name="role" stdset="0">
+               <string notr="true">hint</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <spacer name="scrollSpacer">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>0</width>
+           <height>0</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+   <item>
+    <widget class="QFrame" name="footer">
+     <property name="frameShape">
+      <enum>QFrame::NoFrame</enum>
+     </property>
+     <property name="role" stdset="0">
+      <string notr="true">footer</string>
+     </property>
+     <layout class="QHBoxLayout" name="footerLayout">
+      <property name="spacing">
+       <number>8</number>
+      </property>
+      <property name="leftMargin">
+       <number>16</number>
+      </property>
+      <property name="topMargin">
+       <number>10</number>
+      </property>
+      <property name="rightMargin">
+       <number>16</number>
+      </property>
+      <property name="bottomMargin">
+       <number>10</number>
+      </property>
+      <item>
+       <spacer name="footerSpacer">
+        <property name="orientation">
+         <enum>Qt::Horizontal</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>0</width>
+          <height>0</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+      <item>
+       <widget class="QPushButton" name="testButton">
+        <property name="text">
+         <string>テスト</string>
+        </property>
+        <property name="autoDefault">
+         <bool>false</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="saveButton">
+        <property name="text">
+         <string>保存</string>
+        </property>
+        <property name="autoDefault">
+         <bool>false</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="connectButton">
+        <property name="text">
+         <string>接続</string>
+        </property>
+        <property name="autoDefault">
+         <bool>false</bool>
+        </property>
+        <property name="default">
+         <bool>true</bool>
+        </property>
+        <property name="primary" stdset="0">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources />
+ <connections />
+ <buttongroups>
+  <buttongroup name="labelGroup" />
+ </buttongroups>
+</ui>

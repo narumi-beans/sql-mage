@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>NewConnectionDialog</class>
+ <widget class="QDialog" name="NewConnectionDialog">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>560</width><height>260</height></rect>
+  </property>
+  <property name="windowTitle">
+   <string>新しい接続</string>
+  </property>
+  <property name="modal"><bool>true</bool></property>
+  <layout class="QVBoxLayout" name="rootLayout">
+   <property name="spacing"><number>0</number></property>
+   <property name="leftMargin"><number>0</number></property>
+   <property name="topMargin"><number>0</number></property>
+   <property name="rightMargin"><number>0</number></property>
+   <property name="bottomMargin"><number>0</number></property>
+   <item>
+    <widget class="QWidget" name="body">
+     <layout class="QVBoxLayout" name="bodyLayout">
+      <property name="spacing"><number>12</number></property>
+      <property name="leftMargin"><number>16</number></property>
+      <property name="topMargin"><number>16</number></property>
+      <property name="rightMargin"><number>16</number></property>
+      <property name="bottomMargin"><number>16</number></property>
+      <item>
+       <widget class="QLabel" name="titleLabel">
+        <property name="text"><string>データベースの種類を選択</string></property>
+       </widget>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="typeLayout">
+        <property name="spacing"><number>10</number></property>
+        <item>
+         <widget class="QToolButton" name="typeMySqlButton">
+          <property name="sizePolicy"><sizepolicy hsizetype="Expanding" vsizetype="Fixed"><horstretch>1</horstretch><verstretch>0</verstretch></sizepolicy></property>
+          <property name="minimumSize"><size><width>0</width><height>112</height></size></property>
+          <property name="text"><string>MySQL</string></property>
+          <property name="checkable"><bool>true</bool></property>
+          <property name="iconSize"><size><width>48</width><height>48</height></size></property>
+          <property name="toolButtonStyle"><enum>Qt::ToolButtonTextUnderIcon</enum></property>
+          <attribute name="buttonGroup"><string notr="true">typeGroup</string></attribute>
+         </widget>
+        </item>
+        <item>
+         <widget class="QToolButton" name="typePostgresButton">
+          <property name="sizePolicy"><sizepolicy hsizetype="Expanding" vsizetype="Fixed"><horstretch>1</horstretch><verstretch>0</verstretch></sizepolicy></property>
+          <property name="minimumSize"><size><width>0</width><height>112</height></size></property>
+          <property name="text"><string>PostgreSQL</string></property>
+          <property name="checkable"><bool>true</bool></property>
+          <property name="iconSize"><size><width>48</width><height>48</height></size></property>
+          <property name="toolButtonStyle"><enum>Qt::ToolButtonTextUnderIcon</enum></property>
+          <attribute name="buttonGroup"><string notr="true">typeGroup</string></attribute>
+         </widget>
+        </item>
+        <item>
+         <widget class="QToolButton" name="typeSqliteButton">
+          <property name="sizePolicy"><sizepolicy hsizetype="Expanding" vsizetype="Fixed"><horstretch>1</horstretch><verstretch>0</verstretch></sizepolicy></property>
+          <property name="minimumSize"><size><width>0</width><height>112</height></size></property>
+          <property name="text"><string>SQLite</string></property>
+          <property name="checkable"><bool>true</bool></property>
+          <property name="iconSize"><size><width>48</width><height>48</height></size></property>
+          <property name="toolButtonStyle"><enum>Qt::ToolButtonTextUnderIcon</enum></property>
+          <attribute name="buttonGroup"><string notr="true">typeGroup</string></attribute>
+         </widget>
+        </item>
+        <item>
+         <widget class="QToolButton" name="typeSqlServerButton">
+          <property name="sizePolicy"><sizepolicy hsizetype="Expanding" vsizetype="Fixed"><horstretch>1</horstretch><verstretch>0</verstretch></sizepolicy></property>
+          <property name="minimumSize"><size><width>0</width><height>112</height></size></property>
+          <property name="text"><string>SQL Server</string></property>
+          <property name="checkable"><bool>true</bool></property>
+          <property name="iconSize"><size><width>48</width><height>48</height></size></property>
+          <property name="toolButtonStyle"><enum>Qt::ToolButtonTextUnderIcon</enum></property>
+          <attribute name="buttonGroup"><string notr="true">typeGroup</string></attribute>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <spacer name="bodySpacer">
+        <property name="orientation"><enum>Qt::Vertical</enum></property>
+        <property name="sizeHint" stdset="0"><size><width>0</width><height>0</height></size></property>
+       </spacer>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QFrame" name="footer">
+     <property name="frameShape"><enum>QFrame::NoFrame</enum></property>
+     <layout class="QHBoxLayout" name="footerLayout">
+      <property name="spacing"><number>8</number></property>
+      <property name="leftMargin"><number>16</number></property>
+      <property name="topMargin"><number>10</number></property>
+      <property name="rightMargin"><number>16</number></property>
+      <property name="bottomMargin"><number>10</number></property>
+      <item>
+       <widget class="QPushButton" name="cancelButton">
+        <property name="text"><string>キャンセル</string></property>
+        <property name="autoDefault"><bool>false</bool></property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="footerSpacer">
+        <property name="orientation"><enum>Qt::Horizontal</enum></property>
+        <property name="sizeHint" stdset="0"><size><width>0</width><height>0</height></size></property>
+       </spacer>
+      </item>
+      <item>
+       <widget class="QPushButton" name="addGroupButton">
+        <property name="text"><string>グループ追加</string></property>
+        <property name="autoDefault"><bool>false</bool></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="createButton">
+        <property name="enabled"><bool>false</bool></property>
+        <property name="text"><string>作成</string></property>
+        <property name="default"><bool>true</bool></property>
+        <property name="primary" stdset="0"><bool>true</bool></property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections>
+  <connection>
+   <sender>cancelButton</sender>
+   <signal>clicked()</signal>
+   <receiver>NewConnectionDialog</receiver>
+   <slot>reject()</slot>
+  </connection>
+ </connections>
+ <buttongroups>
+  <buttongroup name="typeGroup"/>
+ </buttongroups>
+</ui>
