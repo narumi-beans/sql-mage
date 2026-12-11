@@ -3,13 +3,15 @@
 # the same reason MariaDB Connector/C is. FreeTDS's CMake build assumes it is the top-level project,
 # so it is built by a separate CMake run and only the sybdb library is taken from it.
 #
-# SQL Server support is compiled in only where this works: macOS and Linux. The Windows build of
-# FreeTDS needs an OpenSSL development package that the Windows CI does not have yet.
+# On Windows FreeTDS needs an OpenSSL development package with MSVC import libraries, such as
+# the Win64 OpenSSL installer (winget install ShiningLight.OpenSSL.Dev). SQL Server support is on
+# there when one is found. sybdb.dll and the OpenSSL DLLs are copied next to the executables.
 
 include(ExternalProject)
 
 if(WIN32)
-    set(mage_sqlserver_default OFF)
+    find_package(OpenSSL QUIET)
+    set(mage_sqlserver_default ${OPENSSL_FOUND})
 else()
     set(mage_sqlserver_default ON)
 endif()
@@ -30,7 +32,10 @@ find_package(OpenSSL REQUIRED)
 set(freetds_prefix ${CMAKE_BINARY_DIR}/_deps/freetds)
 set(freetds_src ${freetds_prefix}/src/freetds_ep)
 set(freetds_bin ${freetds_prefix}/src/freetds_ep-build)
-if(APPLE)
+if(WIN32)
+    set(freetds_lib ${freetds_bin}/src/dblib/sybdb.dll)
+    set(freetds_implib ${freetds_bin}/src/dblib/sybdb.lib)
+elseif(APPLE)
     set(freetds_lib ${freetds_bin}/src/dblib/libsybdb.5.1.0.dylib)
 else()
     set(freetds_lib ${freetds_bin}/src/dblib/libsybdb.so.5.1.0)
@@ -46,6 +51,22 @@ set(freetds_args
     -DOPENSSL_CRYPTO_LIBRARY=${OPENSSL_CRYPTO_LIBRARY}
     -DOPENSSL_SSL_LIBRARY=${OPENSSL_SSL_LIBRARY}
     -DCMAKE_POSITION_INDEPENDENT_CODE=ON)
+# A git checkout generates some headers with Perl and gperf, which a Windows machine seldom has; the
+# release archive ships them. Its hash is the one first downloaded: freetds.org publishes none.
+string(REGEX REPLACE "^v" "" freetds_version ${MAGE_FREETDS_TAG})
+set(MAGE_FREETDS_SHA256 c49c3a7856afd42b29e73aaf29dba527fc2379007b7417ba89fce2df9224911b CACHE STRING
+    "SHA-256 of freetds-<version>.tar.gz, used on Windows")
+if(WIN32)
+    set(freetds_source
+        URL https://www.freetds.org/files/stable/freetds-${freetds_version}.tar.gz
+        URL_HASH SHA256=${MAGE_FREETDS_SHA256}
+        DOWNLOAD_EXTRACT_TIMESTAMP TRUE)
+else()
+    set(freetds_source
+        GIT_REPOSITORY https://github.com/FreeTDS/freetds.git
+        GIT_TAG ${MAGE_FREETDS_TAG}
+        GIT_SHALLOW TRUE)
+endif()
 if(APPLE)
     # iconv is a separate library on macOS and FreeTDS's CMake build does not link it.
     list(APPEND freetds_args -DCMAKE_SHARED_LINKER_FLAGS=-liconv)
@@ -59,13 +80,11 @@ endif()
 
 ExternalProject_Add(freetds_ep
     PREFIX ${freetds_prefix}
-    GIT_REPOSITORY https://github.com/FreeTDS/freetds.git
-    GIT_TAG ${MAGE_FREETDS_TAG}
-    GIT_SHALLOW TRUE
+    ${freetds_source}
     CMAKE_ARGS ${freetds_args}
     BUILD_COMMAND ${CMAKE_COMMAND} --build <BINARY_DIR> --target sybdb
     INSTALL_COMMAND ""
-    BUILD_BYPRODUCTS ${freetds_lib})
+    BUILD_BYPRODUCTS ${freetds_lib} ${freetds_implib})
 
 # The header directories exist only after the first build; an imported target may name them early.
 file(MAKE_DIRECTORY ${freetds_src}/include ${freetds_bin}/include)
@@ -73,6 +92,20 @@ add_library(mage_sybdb SHARED IMPORTED GLOBAL)
 set_target_properties(mage_sybdb PROPERTIES
     IMPORTED_LOCATION ${freetds_lib}
     IMPORTED_NO_SONAME TRUE)
+if(WIN32)
+    set_target_properties(mage_sybdb PROPERTIES IMPORTED_IMPLIB ${freetds_implib})
+    # sybdb.dll and the OpenSSL DLLs it loads, next to MAGE.exe and the tests in the build tree;
+    # PackagingWindows.cmake installs the same list.
+    get_filename_component(openssl_prefix ${OPENSSL_INCLUDE_DIR} DIRECTORY)
+    file(GLOB MAGE_OPENSSL_DLLS ${openssl_prefix}/bin/libcrypto-*-x64.dll ${openssl_prefix}/bin/libssl-*-x64.dll)
+    if(NOT MAGE_OPENSSL_DLLS)
+        message(FATAL_ERROR "No libcrypto/libssl DLLs in ${openssl_prefix}/bin.")
+    endif()
+    ExternalProject_Add_Step(freetds_ep copy_dlls
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different ${freetds_lib} ${MAGE_OPENSSL_DLLS} ${CMAKE_BINARY_DIR}
+        DEPENDEES build
+        BYPRODUCTS ${CMAKE_BINARY_DIR}/sybdb.dll)
+endif()
 add_dependencies(mage_sybdb freetds_ep)
 target_include_directories(mage_freetds SYSTEM INTERFACE ${freetds_src}/include ${freetds_bin}/include)
 target_link_libraries(mage_freetds INTERFACE mage_sybdb)

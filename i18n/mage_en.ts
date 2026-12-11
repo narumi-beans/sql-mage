@@ -194,10 +194,6 @@
         <source>データベース内を検索…</source>
         <translation>Search in Database…</translation>
     </message>
-    <message>
-        <source>使い方</source>
-        <translation>Help</translation>
-    </message>
 </context>
 <context>
     <name>CompletionPopup</name>
@@ -629,85 +625,6 @@ ERROR %4: %5
     <message>
         <source>置換を隠す</source>
         <translation>Hide replace</translation>
-    </message>
-</context>
-<context>
-    <name>HelpDialog</name>
-    <message>
-        <source>使い方</source>
-        <translation>Help</translation>
-    </message>
-    <message>
-        <source>はじめに</source>
-        <translation>Getting started</translation>
-    </message>
-    <message>
-        <source>MAGE は MySQL・MariaDB・PostgreSQL・SQL Server・SQLite をつなぐクライアントです。接続一覧で接続先を登録し、開いたウィンドウで SQL を書いて実行します。</source>
-        <translation>MAGE is a client for MySQL, MariaDB, PostgreSQL, SQL Server and SQLite. Register a connection in the connection list, then write and run SQL in the window that opens.</translation>
-    </message>
-    <message>
-        <source>新規接続を登録する</source>
-        <translation>Register a new connection</translation>
-    </message>
-    <message>
-        <source>接続中のデータベースを選んで開く</source>
-        <translation>Pick and open a database on the current connection</translation>
-    </message>
-    <message>
-        <source>SQL を書く・実行する</source>
-        <translation>Writing and running SQL</translation>
-    </message>
-    <message>
-        <source>カーソル位置の文を実行する</source>
-        <translation>Run the statement at the cursor</translation>
-    </message>
-    <message>
-        <source>エディタの文をすべて実行する</source>
-        <translation>Run every statement in the editor</translation>
-    </message>
-    <message>
-        <source>テーブル名・列名・キーワードを補完する</source>
-        <translation>Complete table names, column names and keywords</translation>
-    </message>
-    <message>
-        <source>エディタ内を検索する</source>
-        <translation>Search within the editor</translation>
-    </message>
-    <message>
-        <source>新しいクエリタブを開く</source>
-        <translation>Open a new query tab</translation>
-    </message>
-    <message>
-        <source>探す・見る</source>
-        <translation>Finding things</translation>
-    </message>
-    <message>
-        <source>テーブルや保存済みクエリをすばやく開く（クイックオープン）</source>
-        <translation>Quickly open a table or a saved query (Quick Open)</translation>
-    </message>
-    <message>
-        <source>ツール メニュー</source>
-        <translation>Tools menu</translation>
-    </message>
-    <message>
-        <source>データベース内の検索、プロセス一覧</source>
-        <translation>Search the whole database, process list</translation>
-    </message>
-    <message>
-        <source>左ペインで選んだ項目の名前を変更する</source>
-        <translation>Rename the item selected in the left pane</translation>
-    </message>
-    <message>
-        <source>見た目と設定</source>
-        <translation>Appearance and settings</translation>
-    </message>
-    <message>
-        <source>テーマ（ライト／ダーク）は 表示 メニューで切り替えます。設定では、フッターに Narumi ちゃんを表示するかどうかも選べます。フッターでは、時間帯や SQL の結果に合わせて Narumi ちゃんがいろいろな動きをします。</source>
-        <translation>Switch the theme (light / dark) in the View menu. Settings also lets you choose whether Narumi appears in the footer. She moves around according to the time of day and the results of your SQL.</translation>
-    </message>
-    <message>
-        <source>設定を開く</source>
-        <translation>Open Settings</translation>
     </message>
 </context>
 <context>

@@ -192,7 +192,7 @@ private slots:
         QCOMPARE(big.rows.last().value(0).toString().size(), 100000);
     }
 
-    // MAGE_TEST_SQLSERVER_CA=<the server certificate, which names 127.0.0.1>; the server in
+    // MAGE_TEST_SQLSERVER_CA=<the server certificate, which names 127.0.0.1 and localhost>; the server in
     // MAGE_TEST_SQLSERVER has TLS on with that certificate.
     void verifyingModesCheckTheCertificate()
     {
@@ -272,9 +272,9 @@ private slots:
         const QueryResult databases = run(*session, SqlDialect::serverDatabases(kType));
         QVERIFY2(databases.ok() && column(databases, 0).contains("master"), qPrintable(databases.error));
         const QString current = run(*session, "SELECT DB_NAME()").rows.value(0).value(0).toString();
-        const QueryResult schemas = run(*session, SqlDialect::schemasIn(kType, current));
-        QVERIFY2(schemas.ok() && column(schemas, 0).contains("mage_ms"), qPrintable(schemas.error));
-        QVERIFY(!column(schemas, 0).contains("sys"));
+        const QueryResult pickedSchemas = run(*session, SqlDialect::schemasIn(kType, current));
+        QVERIFY2(pickedSchemas.ok() && column(pickedSchemas, 0).contains("mage_ms"), qPrintable(pickedSchemas.error));
+        QVERIFY(!column(pickedSchemas, 0).contains("sys"));
 
         const QueryResult ddl = run(*session, SqlDialect::createTable(kType, "mage_ms", "users"));
         QVERIFY2(ddl.ok(), qPrintable(ddl.error));

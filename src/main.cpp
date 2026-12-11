@@ -5,6 +5,7 @@
 
 #include <QApplication>
 #include <QIcon>
+#include <QSslSocket>
 #include <cstdio>
 #include <cstring>
 
@@ -20,6 +21,11 @@ int main(int argc, char *argv[])
     }
 
     QApplication app(argc, argv);
+#ifdef Q_OS_WIN
+    // The OpenSSL DLLs that FreeTDS loads sit next to MAGE.exe, and Qt prefers OpenSSL when it finds
+    // one. Qt keeps using Windows' own TLS, as it did before SQL Server support.
+    QSslSocket::setActiveBackend(QStringLiteral("schannel"));
+#endif
     QApplication::setApplicationName(QStringLiteral("MAGE"));
     QApplication::setOrganizationName(QStringLiteral("MAGE"));
     QApplication::setApplicationVersion(QStringLiteral(MAGE_VERSION));

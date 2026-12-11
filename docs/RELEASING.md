@@ -83,6 +83,8 @@ The Windows packaging has not been run on a Windows machine yet. Treat the first
 
 You need Visual Studio 2022 with the C++ workload, CMake, Ninja, Git, Qt 6 for MSVC 2022 64-bit, and [NSIS](https://nsis.sourceforge.io) 3. Run the commands in the **x64 Native Tools Command Prompt for VS 2022**. Replace the Qt path with yours.
 
+SQL Server support also needs OpenSSL with MSVC import libraries, which the Win64 OpenSSL installer provides: `winget install ShiningLight.OpenSSL.Dev`. CMake finds it in `C:\Program Files\OpenSSL-Win64` and then builds FreeTDS from its release archive. Without OpenSSL the build still works, without SQL Server; pass `-DMAGE_SQLSERVER=ON` to make a missing OpenSSL an error instead.
+
 ```bat
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=C:\Qt\6.11.3\msvc2022_64
 cmake --build build
@@ -90,7 +92,7 @@ cd build
 cpack
 ```
 
-`cpack` writes `MAGE-<version>-windows-x64.zip` and `MAGE-<version>-windows-x64.exe`. Both contain `MAGE.exe`, the Qt DLLs and plugins from `windeployqt`, `libmariadb.dll`, and the MSVC runtime DLLs. The installer adds a Start menu entry, an uninstaller, and an entry with the version in **Apps & features**.
+`cpack` writes `MAGE-<version>-windows-x64.zip` and `MAGE-<version>-windows-x64.exe`. Both contain `MAGE.exe`, the Qt DLLs and plugins from `windeployqt`, `libmariadb.dll`, FreeTDS's `sybdb.dll` with the OpenSSL DLLs it loads, and the MSVC runtime DLLs. The installer adds a Start menu entry, an uninstaller, and an entry with the version in **Apps & features**.
 
 To build only one of the two, run `cpack -G ZIP` or `cpack -G NSIS`.
 

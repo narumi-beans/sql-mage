@@ -20,7 +20,7 @@ enum class Command {
     ThemeLight, ThemeDark, ToggleLeftPane, ToggleRightPane, ToggleConsole,
     QuickOpen, ProcessList, SearchDatabase,
     Minimize, Zoom, ShowConnectionList,
-    Help, About, AboutQt, Licenses,
+    About, AboutQt, Licenses,
 };
 
 enum class MenuId { File, Edit, View, Go, Tools, Window, Help };
@@ -117,7 +117,6 @@ private:
     QPointer<QWidget> m_activeWindow;
     QPointer<QWidget> m_editFocus;
     QList<QMetaObject::Connection> m_editWatch;
-    QPointer<QWidget> m_help;
     QPointer<QWidget> m_about;
     QPointer<QWidget> m_licenses;
 };

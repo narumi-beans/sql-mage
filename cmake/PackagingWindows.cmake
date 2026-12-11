@@ -1,4 +1,4 @@
-# Windows: one folder with MAGE.exe, the Qt DLLs and plugins, libmariadb.dll and the MSVC
+# Windows: one folder with MAGE.exe, the Qt DLLs and plugins, libmariadb.dll, FreeTDS with OpenSSL and the MSVC
 # runtime, packed as a ZIP and as an NSIS installer. NOT VERIFIED on a Windows machine yet.
 
 find_program(MAGE_WINDEPLOYQT windeployqt HINTS ${MAGE_QT_BIN_DIR})
@@ -6,6 +6,9 @@ find_program(MAGE_WINDEPLOYQT windeployqt HINTS ${MAGE_QT_BIN_DIR})
 install(TARGETS MAGE RUNTIME DESTINATION .)
 if(TARGET libmariadb)
     install(FILES $<TARGET_FILE:libmariadb> DESTINATION .)
+endif()
+if(MAGE_SQLSERVER)
+    install(FILES ${MAGE_FREETDS_LIBRARY} ${MAGE_OPENSSL_DLLS} DESTINATION .)
 endif()
 mage_install_licenses(licenses)
 # windeployqt would merge the catalogues into qt_<code>.qm, but Translations.cpp loads qtbase_<code>.qm.

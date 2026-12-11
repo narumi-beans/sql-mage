@@ -2,7 +2,6 @@
 
 #include "core/AppSettings.h"
 #include "ui/AboutDialog.h"
-#include "ui/HelpDialog.h"
 #include "ui/EditCommands.h"
 #include "ui/Theme.h"
 
@@ -162,8 +161,6 @@ const std::vector<MenuEntry> &AppMenu::table()
         {Command::ShowConnectionList, MenuId::Window, nullptr, QT_TRANSLATE_NOOP("AppMenu", "接続一覧"),
          none, QAction::NoRole, O::Launcher, E::SeparatorBefore},
 
-        {Command::Help, MenuId::Help, nullptr, QT_TRANSLATE_NOOP("AppMenu", "使い方"),
-         standard(K::HelpContents), QAction::NoRole, O::App, E::None},
         {Command::About, MenuId::Help, nullptr, QT_TRANSLATE_NOOP("AppMenu", "MAGE について"),
          none, QAction::AboutRole, O::App, E::None},
         {Command::AboutQt, MenuId::Help, nullptr, QT_TRANSLATE_NOOP("AppMenu", "Qt について"),
@@ -509,7 +506,6 @@ void AppMenu::runAppCommand(Command command)
     case Command::ThemeDark: Theme::instance().apply(Theme::Mode::Dark); break;
     case Command::ClearRecentFiles: AppSettings::clearRecentSqlFiles(); break;
     case Command::Quit: QApplication::quit(); break;
-    case Command::Help: showSingle<HelpDialog>(m_help); break;
     case Command::About: showSingle<AboutDialog>(m_about); break;
     case Command::AboutQt: QApplication::aboutQt(); break;
     case Command::Licenses: showSingle<LicensesDialog>(m_licenses); break;

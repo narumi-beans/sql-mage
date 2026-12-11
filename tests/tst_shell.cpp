@@ -6,7 +6,6 @@
 #include "core/RowFormat.h"
 #include "db/DbSession.h"
 #include "ui/AboutDialog.h"
-#include "ui/HelpDialog.h"
 #include "ui/AppMenu.h"
 #include "ui/CodeEditor.h"
 #include "ui/ConnectionDialogs.h"
@@ -24,7 +23,6 @@
 #include <QDateTime>
 #include <QImage>
 #include <QSplitter>
-#include <QTextBrowser>
 #include <QTimeZone>
 #include <time.h>
 #include <QStyle>
@@ -472,8 +470,6 @@ private slots:
         QVERIFY(action(Command::OpenDatabase)->isEnabled());
         QVERIFY(!action(Command::Commit)->isEnabled());
         QVERIFY(action(Command::About)->isEnabled());
-        QVERIFY(action(Command::Help)->isEnabled());
-        QCOMPARE(action(Command::Help)->shortcut(), QKeySequence(QKeySequence::HelpContents));
 
         // ウィンドウ lists the open workspace and marks the one the bar belongs to.
         const QAction *listed = menu(bar, "ウィンドウ")->actions().constLast();
@@ -3327,23 +3323,6 @@ private slots:
             QVERIFY2(QRegularExpression("^(MariaDB Connector/C|libmysqlclient) \\d+\\.\\d+\\.\\d+").match(client).hasMatch(),
                      qPrintable(client));
             shot(&about, mode == Theme::Mode::Dark ? "shell-about-dark" : "shell-about-light");
-        }
-    }
-
-    void helpListsTheRunKeysInTheirNativeNames()
-    {
-        for (Theme::Mode mode : {Theme::Mode::Light, Theme::Mode::Dark}) {
-            Theme::instance().apply(mode);
-            HelpDialog help;
-            help.show();
-            QCOMPARE(help.windowTitle(), QString("使い方"));
-            const QString text = child<QTextBrowser>(&help, "helpText")->toPlainText();
-            QVERIFY2(text.contains(QKeySequence(Qt::CTRL | Qt::Key_K).toString(QKeySequence::NativeText)),
-                     qPrintable(text));
-            QVERIFY(text.contains(QKeySequence(Qt::CTRL | Qt::Key_Return).toString(QKeySequence::NativeText)));
-            QVERIFY(text.contains("カーソル位置の文を実行する"));
-            QVERIFY(text.contains("Narumi"));
-            shot(&help, mode == Theme::Mode::Dark ? "shell-help-dark" : "shell-help-light");
         }
     }
 

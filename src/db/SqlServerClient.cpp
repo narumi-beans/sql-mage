@@ -3,9 +3,12 @@
 #include "core/SqlDialect.h"
 
 #include <QCoreApplication>
+#include <QDir>
 #include <QElapsedTimer>
 #include <QMutex>
 #include <QMutexLocker>
+#include <QSslCertificate>
+#include <QSslConfiguration>
 #include <QTemporaryFile>
 #include <cstring>
 
@@ -288,12 +291,27 @@ bool SqlServerClient::connect(const ConnectTarget &target, QString *error, Error
         // is shared by every thread: one connect at a time.
         QMutexLocker locker(&g_loginMutex);
         QTemporaryFile conf;
+        QTemporaryFile systemCas;
         const bool verify = mode == SslMode::VerifyCa || mode == SslMode::VerifyIdentity;
         if (verify) {
+            QString caFile = target.ssl.caPath;
+            if (caFile.isEmpty()) {
+#ifdef Q_OS_WIN
+                // OpenSSL's "system" store is empty on Windows: hand it the roots Windows trusts.
+                if (!systemCas.open())
+                    return fail(Text::tr("証明書の検証を設定できません。"));
+                for (const QSslCertificate &cert : QSslConfiguration::systemCaCertificates())
+                    systemCas.write(cert.toPem());
+                systemCas.flush();
+                caFile = systemCas.fileName();
+#else
+                caFile = QStringLiteral("system");
+#endif
+            }
             if (!conf.open())
                 return fail(Text::tr("証明書の検証を設定できません。"));
             conf.write(QStringLiteral("[global]\n\tca file = %1\n\tcheck certificate hostname = %2\n")
-                           .arg(target.ssl.caPath.isEmpty() ? QStringLiteral("system") : target.ssl.caPath,
+                           .arg(QDir::fromNativeSeparators(caFile),
                                 mode == SslMode::VerifyIdentity ? QStringLiteral("yes") : QStringLiteral("no"))
                            .toUtf8());
             conf.flush();

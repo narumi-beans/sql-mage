@@ -194,10 +194,6 @@
         <source>データベース内を検索…</source>
         <translation>데이터베이스에서 검색…</translation>
     </message>
-    <message>
-        <source>使い方</source>
-        <translation>사용법</translation>
-    </message>
 </context>
 <context>
     <name>CompletionPopup</name>
@@ -629,85 +625,6 @@ ERROR %4: %5
     <message>
         <source>置換を隠す</source>
         <translation>바꾸기 숨기기</translation>
-    </message>
-</context>
-<context>
-    <name>HelpDialog</name>
-    <message>
-        <source>使い方</source>
-        <translation>사용법</translation>
-    </message>
-    <message>
-        <source>はじめに</source>
-        <translation>시작하기</translation>
-    </message>
-    <message>
-        <source>MAGE は MySQL・MariaDB・PostgreSQL・SQL Server・SQLite をつなぐクライアントです。接続一覧で接続先を登録し、開いたウィンドウで SQL を書いて実行します。</source>
-        <translation>MAGE는 MySQL, MariaDB, PostgreSQL, SQL Server, SQLite용 클라이언트입니다. 연결 목록에서 연결을 등록한 뒤, 열린 창에서 SQL을 작성하고 실행하세요.</translation>
-    </message>
-    <message>
-        <source>新規接続を登録する</source>
-        <translation>새 연결 등록</translation>
-    </message>
-    <message>
-        <source>接続中のデータベースを選んで開く</source>
-        <translation>현재 연결의 데이터베이스를 선택해 열기</translation>
-    </message>
-    <message>
-        <source>SQL を書く・実行する</source>
-        <translation>SQL 작성과 실행</translation>
-    </message>
-    <message>
-        <source>カーソル位置の文を実行する</source>
-        <translation>커서 위치의 문 실행</translation>
-    </message>
-    <message>
-        <source>エディタの文をすべて実行する</source>
-        <translation>편집기의 모든 문 실행</translation>
-    </message>
-    <message>
-        <source>テーブル名・列名・キーワードを補完する</source>
-        <translation>테이블 이름·열 이름·키워드 자동 완성</translation>
-    </message>
-    <message>
-        <source>エディタ内を検索する</source>
-        <translation>편집기 안에서 검색</translation>
-    </message>
-    <message>
-        <source>新しいクエリタブを開く</source>
-        <translation>새 쿼리 탭 열기</translation>
-    </message>
-    <message>
-        <source>探す・見る</source>
-        <translation>찾기와 이동</translation>
-    </message>
-    <message>
-        <source>テーブルや保存済みクエリをすばやく開く（クイックオープン）</source>
-        <translation>테이블이나 저장된 쿼리를 빠르게 열기(빠른 열기)</translation>
-    </message>
-    <message>
-        <source>ツール メニュー</source>
-        <translation>도구 메뉴</translation>
-    </message>
-    <message>
-        <source>データベース内の検索、プロセス一覧</source>
-        <translation>데이터베이스 전체 검색, 프로세스 목록</translation>
-    </message>
-    <message>
-        <source>左ペインで選んだ項目の名前を変更する</source>
-        <translation>왼쪽 창에서 선택한 항목의 이름 변경</translation>
-    </message>
-    <message>
-        <source>見た目と設定</source>
-        <translation>화면과 설정</translation>
-    </message>
-    <message>
-        <source>テーマ（ライト／ダーク）は 表示 メニューで切り替えます。設定では、フッターに Narumi ちゃんを表示するかどうかも選べます。フッターでは、時間帯や SQL の結果に合わせて Narumi ちゃんがいろいろな動きをします。</source>
-        <translation>테마(라이트/다크)는 보기 메뉴에서 바꿉니다. 설정에서 푸터에 Narumi를 표시할지도 고를 수 있습니다. Narumi는 시간대와 SQL 결과에 따라 여러 가지로 움직입니다.</translation>
-    </message>
-    <message>
-        <source>設定を開く</source>
-        <translation>설정 열기</translation>
     </message>
 </context>
 <context>
