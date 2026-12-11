@@ -20,8 +20,8 @@
         <translation>许可证</translation>
     </message>
     <message>
-        <source>MySQL・MariaDB・PostgreSQL・SQLite のためのデスクトップクライアント</source>
-        <translation>适用于 MySQL、MariaDB、PostgreSQL 和 SQLite 的桌面客户端</translation>
+        <source>MySQL・MariaDB・PostgreSQL・SQL Server・SQLite のためのデスクトップクライアント</source>
+        <translation>适用于 MySQL、MariaDB、PostgreSQL、SQL Server 和 SQLite 的桌面客户端</translation>
     </message>
 </context>
 <context>

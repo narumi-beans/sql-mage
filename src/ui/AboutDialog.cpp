@@ -68,7 +68,7 @@ AboutDialog::AboutDialog(QWidget *parent) : QDialog(parent)
     version->setObjectName(QStringLiteral("aboutVersion"));
     layout->addWidget(version);
     layout->addSpacing(6);
-    auto *tagline = centered(tr("MySQL・MariaDB・PostgreSQL・SQLite のためのデスクトップクライアント"), nullptr, this);
+    auto *tagline = centered(tr("MySQL・MariaDB・PostgreSQL・SQL Server・SQLite のためのデスクトップクライアント"), nullptr, this);
     layout->addWidget(tagline);
     layout->addSpacing(10);
 

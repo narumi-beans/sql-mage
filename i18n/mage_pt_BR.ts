@@ -20,8 +20,8 @@
         <translation>Licenças</translation>
     </message>
     <message>
-        <source>MySQL・MariaDB・PostgreSQL・SQLite のためのデスクトップクライアント</source>
-        <translation>Um cliente desktop para MySQL, MariaDB, PostgreSQL e SQLite</translation>
+        <source>MySQL・MariaDB・PostgreSQL・SQL Server・SQLite のためのデスクトップクライアント</source>
+        <translation>Um cliente desktop para MySQL, MariaDB, PostgreSQL, SQL Server e SQLite</translation>
     </message>
 </context>
 <context>
