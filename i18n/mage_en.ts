@@ -638,68 +638,12 @@ ERROR %4: %5
         <translation>Getting started</translation>
     </message>
     <message>
-        <source>MAGE は MySQL・MariaDB・PostgreSQL・SQL Server・SQLite をつなぐクライアントです。接続一覧で接続先を登録し、開いたウィンドウで SQL を書いて実行します。</source>
-        <translation>MAGE is a client for MySQL, MariaDB, PostgreSQL, SQL Server and SQLite. Register a connection in the connection list, then write and run SQL in the window that opens.</translation>
-    </message>
-    <message>
         <source>新規接続を登録する</source>
         <translation>Register a new connection</translation>
     </message>
     <message>
-        <source>接続中のデータベースを選んで開く</source>
-        <translation>Pick and open a database on the current connection</translation>
-    </message>
-    <message>
-        <source>SQL を書く・実行する</source>
-        <translation>Writing and running SQL</translation>
-    </message>
-    <message>
-        <source>カーソル位置の文を実行する</source>
-        <translation>Run the statement at the cursor</translation>
-    </message>
-    <message>
-        <source>エディタの文をすべて実行する</source>
-        <translation>Run every statement in the editor</translation>
-    </message>
-    <message>
-        <source>テーブル名・列名・キーワードを補完する</source>
-        <translation>Complete table names, column names and keywords</translation>
-    </message>
-    <message>
-        <source>エディタ内を検索する</source>
-        <translation>Search within the editor</translation>
-    </message>
-    <message>
         <source>新しいクエリタブを開く</source>
         <translation>Open a new query tab</translation>
-    </message>
-    <message>
-        <source>探す・見る</source>
-        <translation>Finding things</translation>
-    </message>
-    <message>
-        <source>テーブルや保存済みクエリをすばやく開く（クイックオープン）</source>
-        <translation>Quickly open a table or a saved query (Quick Open)</translation>
-    </message>
-    <message>
-        <source>ツール メニュー</source>
-        <translation>Tools menu</translation>
-    </message>
-    <message>
-        <source>データベース内の検索、プロセス一覧</source>
-        <translation>Search the whole database, process list</translation>
-    </message>
-    <message>
-        <source>左ペインで選んだ項目の名前を変更する</source>
-        <translation>Rename the item selected in the left pane</translation>
-    </message>
-    <message>
-        <source>見た目と設定</source>
-        <translation>Appearance and settings</translation>
-    </message>
-    <message>
-        <source>テーマ（ライト／ダーク）は 表示 メニューで切り替えます。設定では、フッターに Narumi ちゃんを表示するかどうかも選べます。フッターでは、時間帯や SQL の結果に合わせて Narumi ちゃんがいろいろな動きをします。</source>
-        <translation>Switch the theme (light / dark) in the View menu. Settings also lets you choose whether Narumi appears in the footer. She moves around according to the time of day and the results of your SQL.</translation>
     </message>
     <message>
         <source>設定を開く</source>
@@ -708,6 +652,966 @@ ERROR %4: %5
     <message>
         <source>使い方</source>
         <translation>Help</translation>
+    </message>
+    <message>
+        <source>MAGE は、MySQL・MariaDB・PostgreSQL・SQL Server・SQLite に接続して、テーブルの閲覧と編集、SQL の実行、データの取り込みと書き出しができるデスクトップクライアントです。</source>
+        <translation>MAGE is a desktop client that connects to MySQL, MariaDB, PostgreSQL, SQL Server, and SQLite. You can browse and edit tables, run SQL, and import and export data.</translation>
+    </message>
+    <message>
+        <source>基本の流れ</source>
+        <translation>Basic workflow</translation>
+    </message>
+    <message>
+        <source>接続一覧で「＋」を押し、データベースの種類を選んで接続先を登録します。</source>
+        <translation>In the Connections window, click “+”, choose a database type, and register the connection.</translation>
+    </message>
+    <message>
+        <source>登録した接続をダブルクリックすると、作業ウィンドウが開きます。</source>
+        <translation>Double-click a saved connection to open a workspace window.</translation>
+    </message>
+    <message>
+        <source>左ペインのテーブルをクリックするとデータが開きます。SQL エディタを開いて、SQL を書いて実行することもできます。</source>
+        <translation>Click a table in the left pane to open its data. You can also open the SQL editor, write SQL, and run it.</translation>
+    </message>
+    <message>
+        <source>テーブルの編集は、コミットするまでデータベースに反映されません。</source>
+        <translation>Edits to a table are not applied to the database until you commit them.</translation>
+    </message>
+    <message>
+        <source>画面の構成</source>
+        <translation>Screen layout</translation>
+    </message>
+    <message>
+        <source>接続一覧：登録した接続の一覧です。起動するとこの画面が開きます。</source>
+        <translation>Connections: the list of your saved connections. This window opens when you start the app.</translation>
+    </message>
+    <message>
+        <source>作業ウィンドウ：上にツールバー、左にテーブル・保存したクエリ・履歴、中央に作業タブ、右に選択中の行の詳細、下にコンソールがあります。</source>
+        <translation>Workspace window: it has a toolbar at the top, tables, saved queries, and history on the left, work tabs in the center, details of the selected row on the right, and a console at the bottom.</translation>
+    </message>
+    <message>
+        <source>このヘルプは、ヘルプメニューの「使い方」からいつでも開けます。左の目次から項目を選び、上の検索欄で言葉を探すこともできます。</source>
+        <translation>You can open this guide at any time from Help in the Help menu. Pick a topic from the table of contents on the left, or search for a word in the search box at the top.</translation>
+    </message>
+    <message>
+        <source>このヘルプを開く</source>
+        <translation>Open this guide</translation>
+    </message>
+    <message>
+        <source>接続を登録する</source>
+        <translation>Registering a connection</translation>
+    </message>
+    <message>
+        <source>接続一覧の「＋」、またはファイルメニューの「新規接続…」から登録します。</source>
+        <translation>Register one with “+” in the Connections window, or with “New Connection…” in the File menu.</translation>
+    </message>
+    <message>
+        <source>データベースの種類</source>
+        <translation>Database type</translation>
+    </message>
+    <message>
+        <source>MySQL・PostgreSQL・SQLite・SQL Server から選びます。MariaDB に接続するときは MySQL を選びます。</source>
+        <translation>Choose from MySQL, PostgreSQL, SQLite, and SQL Server. To connect to MariaDB, choose MySQL.</translation>
+    </message>
+    <message>
+        <source>「グループ追加」で、接続をまとめるグループを作れます。新しい接続は、選択中の項目と同じグループに入ります。</source>
+        <translation>Use “Add Group” to create a group for organizing connections. A new connection goes into the same group as the selected item.</translation>
+    </message>
+    <message>
+        <source>MySQL・PostgreSQL・SQL Server の入力項目</source>
+        <translation>Fields for MySQL, PostgreSQL, and SQL Server</translation>
+    </message>
+    <message>
+        <source>名前（必須）：接続一覧に表示する名前です。</source>
+        <translation>Name (required): the name shown in the Connections window.</translation>
+    </message>
+    <message>
+        <source>ラベル：Local・Development・Staging・Production から選びます。ステータスバーと接続一覧に色付きで表示されるので、本番環境の取り違えを防げます。</source>
+        <translation>Label: choose Local, Development, Staging, or Production. It is shown in color in the status bar and the Connections window, which helps you avoid mixing up a production environment.</translation>
+    </message>
+    <message>
+        <source>接続方式：Host/IP か Socket を選びます。Socket では、ソケットファイルのパスを入力します。SQL Server は Host/IP のみです。</source>
+        <translation>Connection method: choose Host/IP or Socket. With Socket, enter the path to the socket file. SQL Server supports Host/IP only.</translation>
+    </message>
+    <message>
+        <source>ホスト・ポート・ユーザー・パスワード：接続先の情報です。</source>
+        <translation>Host, port, user, and password: the details of the server you connect to.</translation>
+    </message>
+    <message>
+        <source>データベース：省略できます。省略したときは、接続後に「データベースを開く」で選びます。</source>
+        <translation>Database: optional. If you leave it empty, choose one with “Open Database” after connecting.</translation>
+    </message>
+    <message>
+        <source>SSL モード：PREFERRED・DISABLED・REQUIRED・VERIFY_CA・VERIFY_IDENTITY から選びます。鍵・証明書・CA 証明書のファイルも指定できます。</source>
+        <translation>SSL mode: choose from PREFERRED, DISABLED, REQUIRED, VERIFY_CA, and VERIFY_IDENTITY. You can also specify key, certificate, and CA certificate files.</translation>
+    </message>
+    <message>
+        <source>SSH 経由で接続する</source>
+        <translation>Connecting over SSH</translation>
+    </message>
+    <message>
+        <source>「SSH 経由で接続」をオンにすると、踏み台サーバー（サーバー・ポート・ユーザー・パスワード）を経由して接続します。秘密鍵を使うときは「SSH 鍵を使う」をオンにして、鍵を読み込みます。秘密鍵が空のときは ~/.ssh/config の設定を使います。</source>
+        <translation>Turn on “Connect over SSH” to connect through a bastion server (server, port, user, and password). To use a private key, turn on “Use SSH key” and load the key. If the private key is empty, the settings in ~/.ssh/config are used.</translation>
+    </message>
+    <message>
+        <source>SSH にはお使いの環境の ssh コマンドを使います。Windows では、OpenSSH クライアントのインストールが必要です。</source>
+        <translation>SSH uses the ssh command on your system. On Windows, the OpenSSH client must be installed.</translation>
+    </message>
+    <message>
+        <source>SQLite</source>
+        <translation>SQLite</translation>
+    </message>
+    <message>
+        <source>ファイルの欄で、既存のデータベースファイルを「開く…」か、「新規作成…」で空のファイルを作ります。SQLite にはサーバーも SSH もありません。</source>
+        <translation>In the File field, either choose an existing database file with “Open…” or create an empty file with “New…”. SQLite has no server and no SSH.</translation>
+    </message>
+    <message>
+        <source>テスト・保存・接続</source>
+        <translation>Test, Save, and Connect</translation>
+    </message>
+    <message>
+        <source>テスト：接続できるかを確認します。成功すると、サーバーのバージョンと暗号化（TLS）の状態が表示されます。</source>
+        <translation>Test: checks whether the connection works. On success, the server version and the encryption (TLS) status are shown.</translation>
+    </message>
+    <message>
+        <source>保存：設定を保存します。</source>
+        <translation>Save: saves the settings.</translation>
+    </message>
+    <message>
+        <source>接続：保存して、そのまま接続します。</source>
+        <translation>Connect: saves the settings and connects right away.</translation>
+    </message>
+    <message>
+        <source>パスワードの保存先は、設定の「一般」で、connections.json か OS の資格情報ストアから選べます。</source>
+        <translation>In “General” settings, you can choose where passwords are stored: connections.json or the OS credential store.</translation>
+    </message>
+    <message>
+        <source>接続一覧の操作</source>
+        <translation>Working with the connection list</translation>
+    </message>
+    <message>
+        <source>フィルター欄：名前・グループ名・ラベルで絞り込みます。</source>
+        <translation>Filter box: narrows the list by name, group name, or label.</translation>
+    </message>
+    <message>
+        <source>接続をダブルクリック（または Enter）：接続します。グループでは、開閉します。</source>
+        <translation>Double-click a connection (or press Enter): connects. On a group, it expands or collapses it.</translation>
+    </message>
+    <message>
+        <source>ドラッグ＆ドロップ：接続の並べ替えと、グループへの出し入れ、グループの並べ替えができます。フィルター中は使えません。</source>
+        <translation>Drag and drop: reorder connections, move them in and out of groups, and reorder groups. Not available while a filter is active.</translation>
+    </message>
+    <message>
+        <source>接続を右クリック：接続・編集・名前を変更・複製・削除。複製すると「名前 (コピー)」ができ、保存済みのパスワードも引き継がれます。</source>
+        <translation>Right-click a connection: Connect, Edit, Rename, Duplicate, Delete. Duplicating creates “Name (copy)” and carries over the saved password.</translation>
+    </message>
+    <message>
+        <source>グループを右クリック：名前を変更します。</source>
+        <translation>Right-click a group: rename it.</translation>
+    </message>
+    <message>
+        <source>ウィンドウメニューの「接続一覧」：閉じた一覧をもう一度表示します。</source>
+        <translation>“Connections” in the Window menu: shows the list again after you have closed it.</translation>
+    </message>
+    <message>
+        <source>選択した接続・グループの名前を変更する</source>
+        <translation>Rename the selected connection or group</translation>
+    </message>
+    <message>
+        <source>フィルターを消す（もう一度押すと一覧を閉じる）</source>
+        <translation>Clear the filter (press again to close the list)</translation>
+    </message>
+    <message>
+        <source>一覧の上部には、テーマの切り替えと設定のボタンもあります。</source>
+        <translation>At the top of the list there are also buttons for switching the theme and opening settings.</translation>
+    </message>
+    <message>
+        <source>作業ウィンドウの見かた</source>
+        <translation>Workspace window overview</translation>
+    </message>
+    <message>
+        <source>ツールバー</source>
+        <translation>Toolbar</translation>
+    </message>
+    <message>
+        <source>左・下・右ペインの表示切り替え。</source>
+        <translation>Show or hide the left, bottom, and right panes.</translation>
+    </message>
+    <message>
+        <source>×（クエリを停止／変更を取り消す）：クエリの実行中は実行を止めます。テーブルに未コミットの変更があるときは、変更を取り消します。</source>
+        <translation>× (Stop query / Cancel changes): stops the query while one is running. If a table has uncommitted changes, it cancels them.</translation>
+    </message>
+    <message>
+        <source>変更をコミット：テーブルの変更をデータベースに書き込みます。</source>
+        <translation>Commit Changes: writes the table changes to the database.</translation>
+    </message>
+    <message>
+        <source>変更をプレビュー：これから実行される SQL を確認して、そこからコミットか破棄ができます。</source>
+        <translation>Preview changes: shows the SQL that is about to run, and lets you commit or discard from there.</translation>
+    </message>
+    <message>
+        <source>データベースを開く／SQL エディタ（新しいクエリタブ）。</source>
+        <translation>Open Database / SQL editor (new query tab).</translation>
+    </message>
+    <message>
+        <source>左ペイン</source>
+        <translation>Left pane</translation>
+    </message>
+    <message>
+        <source>アイテム：関数とテーブル（ビューを含む）の一覧です。クリックで開きます。★は先頭に固定したテーブルです。</source>
+        <translation>Items: a list of functions and tables (including views). Click to open one. ★ marks a table pinned to the top.</translation>
+    </message>
+    <message>
+        <source>クエリ：保存したクエリです。ダブルクリックで開き、右クリックで削除できます。</source>
+        <translation>Queries: your saved queries. Double-click to open one, or right-click to delete it.</translation>
+    </message>
+    <message>
+        <source>履歴：実行した SQL です（接続ごとに 500 件まで）。ダブルクリックで新しいタブに開きます。</source>
+        <translation>History: the SQL you have run (up to 500 per connection). Double-click to open it in a new tab.</translation>
+    </message>
+    <message>
+        <source>検索欄は 3 つのタブで共通ですが、検索語はタブごとに保持されます。検索欄の隣の「＋」から、新規テーブル・新規ビュー・新規関数を作れます。</source>
+        <translation>The search box is shared by the three tabs, but each tab remembers its own search text. The “+” next to the search box lets you create a new table, view, or function.</translation>
+    </message>
+    <message>
+        <source>テーブルの右クリックメニュー</source>
+        <translation>Table context menu</translation>
+    </message>
+    <message>
+        <source>テーブルを開く・構造を開く・インポート・エクスポート。</source>
+        <translation>Open Table, Open Structure, Import, Export.</translation>
+    </message>
+    <message>
+        <source>SELECT 文を SQL エディタで開く。</source>
+        <translation>Open a SELECT statement in the SQL editor.</translation>
+    </message>
+    <message>
+        <source>テーブル名・CREATE TABLE 文・各種スクリプトをコピー。</source>
+        <translation>Copy the table name, the CREATE TABLE statement, and various scripts.</translation>
+    </message>
+    <message>
+        <source>複製・名前を変更・先頭に固定。</source>
+        <translation>Duplicate, Rename, Pin to top.</translation>
+    </message>
+    <message>
+        <source>項目の概要：エンジン・推定行数・データサイズなどを表示します。</source>
+        <translation>Item summary: shows the engine, estimated row count, data size, and more.</translation>
+    </message>
+    <message>
+        <source>データを空にする（TRUNCATE）・削除：確認が出ます。元には戻せません。</source>
+        <translation>Truncate (TRUNCATE) and Delete: a confirmation appears. These cannot be undone.</translation>
+    </message>
+    <message>
+        <source>複数のテーブルを選択すると、まとめてエクスポートや削除ができます。</source>
+        <translation>If you select several tables, you can export or delete them all at once.</translation>
+    </message>
+    <message>
+        <source>テーブルの名前を変更する</source>
+        <translation>Rename the table</translation>
+    </message>
+    <message>
+        <source>選択したテーブルを削除する</source>
+        <translation>Delete the selected tables</translation>
+    </message>
+    <message>
+        <source>右ペイン</source>
+        <translation>Right pane</translation>
+    </message>
+    <message>
+        <source>選択した行（テーブルでも SQL の結果でも）のすべてのカラムを、読み取り専用で表示します。検索欄でカラム名を絞り込めます。行を選んでいないときは、テーブルの情報（サイズ・行数・コメント）を表示します。</source>
+        <translation>Shows all columns of the selected row (from a table or an SQL result) in read-only form. Use the search box to filter by column name. When no row is selected, it shows information about the table (size, row count, comment).</translation>
+    </message>
+    <message>
+        <source>コンソール</source>
+        <translation>Console</translation>
+    </message>
+    <message>
+        <source>実行した SQL を時刻付きで記録します。エラーも残ります。「ログを消去」で消せます。</source>
+        <translation>Records the SQL you run, with timestamps. Errors are kept too. Use “Clear Log” to clear it.</translation>
+    </message>
+    <message>
+        <source>作業タブ</source>
+        <translation>Work tabs</translation>
+    </message>
+    <message>
+        <source>同じテーブルをもう一度開くと、開いているタブに移動します。</source>
+        <translation>If you open the same table again, you are taken to the tab that is already open.</translation>
+    </message>
+    <message>
+        <source>タブを右クリック：閉じる・他を閉じる・右側を閉じる・すべて閉じる。中クリックでも閉じます。</source>
+        <translation>Right-click a tab: Close, Close Others, Close to the Right, Close All. Middle-click also closes a tab.</translation>
+    </message>
+    <message>
+        <source>最後のタブの右の「＋」で、新しいクエリタブを開きます。</source>
+        <translation>The “+” to the right of the last tab opens a new query tab.</translation>
+    </message>
+    <message>
+        <source>ステータスバー</source>
+        <translation>Status bar</translation>
+    </message>
+    <message>
+        <source>「ラベル | 種類 バージョン : TLS : 接続名 : データベース : テーブル」の形で、いまの接続先を表示します。</source>
+        <translation>Shows the current connection in the form “Label | Type Version : TLS : Connection name : Database : Table”.</translation>
+    </message>
+    <message>
+        <source>データベースを開く・切り替える</source>
+        <translation>Opening and switching databases</translation>
+    </message>
+    <message>
+        <source>データベースを開く</source>
+        <translation>Open Database</translation>
+    </message>
+    <message>
+        <source>一覧から選んで、Enter か「開く」を押します。入力すると絞り込まれます。「新規…」で、データベース（MySQL 以外ではスキーマ）を作れます。SQL Server では、サーバー上のデータベースも選びます。</source>
+        <translation>Choose one from the list and press Enter or “Open”. Typing narrows the list. “New…” creates a database (a schema for databases other than MySQL). With SQL Server, you also choose a database on the server.</translation>
+    </message>
+    <message>
+        <source>SQL エディタで USE を実行しても、切り替わります。切り替えると、開いているテーブルのタブは閉じます。未コミットの変更があるときは、確認が出ます。</source>
+        <translation>Running USE in the SQL editor also switches the database. When you switch, open table tabs are closed. If there are uncommitted changes, a confirmation appears.</translation>
+    </message>
+    <message>
+        <source>SQLite は 1 つのファイルが 1 つのデータベースなので、切り替えはありません。</source>
+        <translation>In SQLite, one file is one database, so there is nothing to switch.</translation>
+    </message>
+    <message>
+        <source>クイックオープン：テーブルや保存したクエリを名前で探して開く</source>
+        <translation>Quick Open: find and open a table or saved query by name</translation>
+    </message>
+    <message>
+        <source>SQL エディタ</source>
+        <translation>SQL editor</translation>
+    </message>
+    <message>
+        <source>実行する</source>
+        <translation>Running SQL</translation>
+    </message>
+    <message>
+        <source>カーソル位置の文を実行する（範囲を選択していれば、選択部分）</source>
+        <translation>Run the statement at the cursor (or the selection, if a range is selected)</translation>
+    </message>
+    <message>
+        <source>すべての文を実行する</source>
+        <translation>Run all statements</translation>
+    </message>
+    <message>
+        <source>複数の文は ; で区切って順に実行します。エラーが出ると、そこで止まります。結果は「結果 1」「結果 2」…のタブに出ます。実行中は、ツールバーの × で止められます。</source>
+        <translation>Separate multiple statements with ; and they run in order. If an error occurs, execution stops there. Results appear in tabs named “Result 1”, “Result 2”, and so on. While running, you can stop it with × in the toolbar.</translation>
+    </message>
+    <message>
+        <source>結果の最大行数は、ツールバーの数値（制限なし〜500,000）で変えられます。既定は 10,000 行です。</source>
+        <translation>You can change the maximum number of result rows with the value in the toolbar (No limit to 500,000). The default is 10,000 rows.</translation>
+    </message>
+    <message>
+        <source>補完</source>
+        <translation>Completion</translation>
+    </message>
+    <message>
+        <source>補完の候補を出す</source>
+        <translation>Show completion suggestions</translation>
+    </message>
+    <message>
+        <source>2 文字入力すると、候補が自動で出ます。候補は、テーブル・ビュー・カラム・データベース・キーワード・関数です。↑↓で選び、Enter か Tab で確定、Esc で閉じます。設定でオフにできます。</source>
+        <translation>After you type 2 characters, suggestions appear automatically. They include tables, views, columns, databases, keywords, and functions. Choose with ↑↓, confirm with Enter or Tab, and close with Esc. You can turn this off in settings.</translation>
+    </message>
+    <message>
+        <source>整形</source>
+        <translation>Formatting</translation>
+    </message>
+    <message>
+        <source>「整形」で SQL を読みやすく整え、「圧縮」で短くまとめます。範囲を選択していれば、その部分だけが対象です。メニューから、インデント（スペース 2・4・8、タブ）を選べます。</source>
+        <translation>“Format” tidies SQL for readability, and “Compress” shortens it. If a range is selected, only that part is affected. From the menu you can choose the indent (2, 4, or 8 spaces, or a tab).</translation>
+    </message>
+    <message>
+        <source>検索と置換</source>
+        <translation>Find and replace</translation>
+    </message>
+    <message>
+        <source>検索バーを開く</source>
+        <translation>Open the find bar</translation>
+    </message>
+    <message>
+        <source>置換バーを開く</source>
+        <translation>Open the replace bar</translation>
+    </message>
+    <message>
+        <source>次を検索／前を検索</source>
+        <translation>Find next / Find previous</translation>
+    </message>
+    <message>
+        <source>「Aa」は大文字小文字を区別、「ab」は単語単位、「.*」は正規表現です。検索バーでは、Enter で次、Shift+Enter で前へ移動し、Esc で閉じます。</source>
+        <translation>“Aa” matches case, “ab” matches whole words, and “.*” uses a regular expression. In the find bar, press Enter to go to the next match, Shift+Enter for the previous one, and Esc to close it.</translation>
+    </message>
+    <message>
+        <source>保存と読み込み</source>
+        <translation>Saving and loading</translation>
+    </message>
+    <message>
+        <source>保存…：名前を付けて、左ペインの「クエリ」タブに保存します。</source>
+        <translation>Save…: saves the query under a name in the “Queries” tab of the left pane.</translation>
+    </message>
+    <message>
+        <source>SQL をファイルに保存：実行のメニュー、またはファイルメニューの「SQL を別名で保存…」から、.sql ファイルに書き出します。</source>
+        <translation>Save SQL to a file: from the Run menu, or from “Save SQL As…” in the File menu, write it to a .sql file.</translation>
+    </message>
+    <message>
+        <source>SQL ファイルを開く：新しいクエリタブにファイルを開きます。最近開いたファイルは、ファイルメニューの「最近使ったファイル」にあります。</source>
+        <translation>Open an SQL file: opens a file in a new query tab. Recently opened files are under “Recent Files” in the File menu.</translation>
+    </message>
+    <message>
+        <source>SQL ファイルを開く</source>
+        <translation>Open an SQL file</translation>
+    </message>
+    <message>
+        <source>SQL を別名で保存する</source>
+        <translation>Save SQL as</translation>
+    </message>
+    <message>
+        <source>ツールバーの歯車で、フォントサイズ・行の折り返し・不可視文字の表示・現在の行の強調を切り替えられます。</source>
+        <translation>The gear in the toolbar toggles font size, line wrapping, showing invisible characters, and highlighting the current line.</translation>
+    </message>
+    <message>
+        <source>クエリの結果</source>
+        <translation>Query results</translation>
+    </message>
+    <message>
+        <source>複数の文を実行すると、結果がタブに分かれます。エラーがあったときは、エラーの出た結果が最初に表示されます。</source>
+        <translation>When you run multiple statements, the results are split into tabs. If there was an error, the result with the error is shown first.</translation>
+    </message>
+    <message>
+        <source>更新系の文は、「N 行に影響しました」と表示されます。</source>
+        <translation>For statements that modify data, “N rows affected” is shown.</translation>
+    </message>
+    <message>
+        <source>フッターに、行数と実行時間（ミリ秒）が出ます。最大行数に達したときは、その旨が表示されます。</source>
+        <translation>The footer shows the row count and the execution time (in milliseconds). If the maximum row count was reached, a note says so.</translation>
+    </message>
+    <message>
+        <source>NULL は灰色の斜体で表示されます。長い値は 500 文字で切って表示します。改行は ↵ で表します。</source>
+        <translation>NULL is shown in gray italics. Long values are cut off at 500 characters. Line breaks are shown as ↵.</translation>
+    </message>
+    <message>
+        <source>行を選ぶと、右ペインに全カラムの値が出ます。</source>
+        <translation>When you select a row, the values of all columns appear in the right pane.</translation>
+    </message>
+    <message>
+        <source>コピー</source>
+        <translation>Copying</translation>
+    </message>
+    <message>
+        <source>結果を右クリックして、コピー・列名付きでコピー・形式を指定してコピー（CSV・JSON・Markdown 表・INSERT 文）を選べます。</source>
+        <translation>Right-click the results to choose Copy, Copy with column names, or Copy as a specified format (CSV, JSON, Markdown table, INSERT statements).</translation>
+    </message>
+    <message>
+        <source>書き出し</source>
+        <translation>Exporting</translation>
+    </message>
+    <message>
+        <source>フッターの「エクスポート…」で、結果をファイルに書き出せます。表示が先頭の行だけのときは、「再実行してすべて書き出す」か「表示中の行だけ書き出す」を選べます。</source>
+        <translation>Use “Export…” in the footer to write the results to a file. If only the first rows are shown, you can choose “Run Again and Export All” or “Export Shown Rows Only”.</translation>
+    </message>
+    <message>
+        <source>テーブルを見る・編集する</source>
+        <translation>Viewing and editing tables</translation>
+    </message>
+    <message>
+        <source>閲覧</source>
+        <translation>Browsing</translation>
+    </message>
+    <message>
+        <source>下部の「データ」「構造」「インデックス」で表示を切り替えます。</source>
+        <translation>Switch the view with “Data”, “Structure”, and “Indexes” at the bottom.</translation>
+    </message>
+    <message>
+        <source>ページ送り：1 ページの行数は設定で変えられます（既定は 300 行）。</source>
+        <translation>Paging: you can change the number of rows per page in settings (the default is 300).</translation>
+    </message>
+    <message>
+        <source>並べ替え：列見出しをクリックすると、昇順→降順→解除の順に切り替わります。サーバー側で並べ替えます。</source>
+        <translation>Sorting: click a column header to cycle through ascending, descending, and no sorting. Sorting is done on the server.</translation>
+    </message>
+    <message>
+        <source>列の操作：「列」ボタンで表示する列を選べます。列見出しをドラッグすると並べ替えられ、右クリックで、列名のコピー・非表示・この列でフィルタリング・列幅の自動調整・表示のリセットができます。</source>
+        <translation>Columns: use the “Column” button to choose which columns to show. Drag column headers to reorder them. Right-click to copy the column name, hide it, filter by this column, auto-fit the column width, or reset the view.</translation>
+    </message>
+    <message>
+        <source>編集する</source>
+        <translation>Editing</translation>
+    </message>
+    <message>
+        <source>セルをダブルクリックすると、その場で編集できます。変更はすぐには書き込まれず、変更したセルは太字と色で、追加した行は先頭の「+」で、削除する行は取り消し線で表示されます。</source>
+        <translation>Double-click a cell to edit it in place. Changes are not written right away: changed cells are shown in bold and color, added rows with a “+” at the start, and rows to be deleted with strikethrough.</translation>
+    </message>
+    <message>
+        <source>行を追加：「＋ 行」か、右クリックの「新しい行を追加」。</source>
+        <translation>Add a row: “+ Row”, or “Add New Row” in the right-click menu.</translation>
+    </message>
+    <message>
+        <source>右クリック：NULL にする・空文字にする・デフォルト値にする。</source>
+        <translation>Right-click: Set to NULL, Set to empty string, Set to default.</translation>
+    </message>
+    <message>
+        <source>貼り付け：1 つの値は、選択したすべての行に入ります。表形式のテキストは、選んだセルから貼り付けられます。</source>
+        <translation>Paste: a single value is put into all selected rows. Tabular text is pasted starting from the selected cell.</translation>
+    </message>
+    <message>
+        <source>値を拡大表示：長い値や JSON を読みやすく表示します。</source>
+        <translation>Expand value: shows long values and JSON in a more readable form.</translation>
+    </message>
+    <message>
+        <source>クイックフィルター：セルの値で、すぐに絞り込めます。</source>
+        <translation>Quick filter: filters instantly by the value of a cell.</translation>
+    </message>
+    <message>
+        <source>選択した行を複製する</source>
+        <translation>Duplicate the selected rows</translation>
+    </message>
+    <message>
+        <source>選択した行を削除する</source>
+        <translation>Delete the selected rows</translation>
+    </message>
+    <message>
+        <source>主キーのないテーブルでは、すべてのカラムの値が一致する行を対象に更新・削除します。</source>
+        <translation>For tables without a primary key, updates and deletes apply to the rows whose values in all columns match.</translation>
+    </message>
+    <message>
+        <source>コミットと取り消し</source>
+        <translation>Committing and canceling</translation>
+    </message>
+    <message>
+        <source>編集は、コミットするまでデータベースに書き込まれません。ツールバーの「変更をプレビュー」で、実行される SQL を確認できます。エラーが出たときは、変更は保留のままです。取り消すには、ツールバーの × か、プレビューの「変更を破棄」を使います。</source>
+        <translation>Edits are not written to the database until you commit. Use “Preview changes” in the toolbar to see the SQL that will run. If an error occurs, the changes stay pending. To cancel, use × in the toolbar or “Discard Changes” in the preview.</translation>
+    </message>
+    <message>
+        <source>変更をコミットする</source>
+        <translation>Commit changes</translation>
+    </message>
+    <message>
+        <source>編集を元に戻す／やり直す</source>
+        <translation>Undo / redo edits</translation>
+    </message>
+    <message>
+        <source>タブを閉じるとき、ページを移動するとき、データベースを切り替えるときに、未コミットの変更があると確認が出ます。</source>
+        <translation>If there are uncommitted changes when you close a tab, change pages, or switch databases, a confirmation appears.</translation>
+    </message>
+    <message>
+        <source>テーブルのフィルター</source>
+        <translation>Table filter</translation>
+    </message>
+    <message>
+        <source>フィルターバーを表示／非表示にする</source>
+        <translation>Show or hide the filter bar</translation>
+    </message>
+    <message>
+        <source>「列」「条件」「値」を指定して絞り込みます。条件は、= ・ &lt;&gt; ・ &lt; ・ &gt; ・ &lt;= ・ &gt;= ・ IN ・ NOT IN ・ IS NULL ・ IS NOT NULL ・ BETWEEN ・ LIKE のほか、「含む」「含まない」「前方一致」「後方一致」（大文字小文字を区別する版もあります）から選べます。</source>
+        <translation>Narrow the data by specifying “Column”, “Condition”, and “Value”. Conditions are = , &lt;&gt; , &lt; , &gt; , &lt;= , &gt;= , IN , NOT IN , IS NULL , IS NOT NULL , BETWEEN , LIKE, plus contains, does not contain, starts with, and ends with (there are case-sensitive versions too).</translation>
+    </message>
+    <message>
+        <source>列に「任意の列」を選ぶと、すべての列が対象になります。「SQL を直接入力」を選ぶと、WHERE 句を自分で書けます。</source>
+        <translation>If you choose “Any column” as the column, all columns are searched. If you choose “Raw SQL”, you can write the WHERE clause yourself.</translation>
+    </message>
+    <message>
+        <source>各行のチェックで、その条件を有効／無効にします。</source>
+        <translation>The checkbox on each row turns that condition on or off.</translation>
+    </message>
+    <message>
+        <source>「SQL」で、いまのフィルターを SQL で確認できます。</source>
+        <translation>Use “SQL” to see the current filter as SQL.</translation>
+    </message>
+    <message>
+        <source>「エクスポート」で、絞り込んだ結果を書き出せます。</source>
+        <translation>Use “Export” to write out the filtered results.</translation>
+    </message>
+    <message>
+        <source>条件を追加する</source>
+        <translation>Add a condition</translation>
+    </message>
+    <message>
+        <source>条件を削除する</source>
+        <translation>Remove a condition</translation>
+    </message>
+    <message>
+        <source>すべての条件を適用する</source>
+        <translation>Apply all conditions</translation>
+    </message>
+    <message>
+        <source>上の条件／下の条件へ移動する</source>
+        <translation>Move to the condition above / below</translation>
+    </message>
+    <message>
+        <source>構造とインデックス</source>
+        <translation>Structure and indexes</translation>
+    </message>
+    <message>
+        <source>MySQL では、「構造」タブで列を直接編集できます（ALTER TABLE として実行されます）。ほかのデータベースでは、読み取り専用で表示します。</source>
+        <translation>In MySQL, you can edit columns directly in the “Structure” tab (it runs as ALTER TABLE). For other databases, it is shown read-only.</translation>
+    </message>
+    <message>
+        <source>構造</source>
+        <translation>Structure</translation>
+    </message>
+    <message>
+        <source>セルを編集して、列名・型・NULL 可否・デフォルト値などを変更します。</source>
+        <translation>Edit cells to change the column name, type, nullability, default value, and more.</translation>
+    </message>
+    <message>
+        <source>「＋ 列」で追加します。上下の矢印で順序を変えられます。右クリックで、列の複製・NULL にする・削除などができます。</source>
+        <translation>Add a column with “+ Column”. Use the up and down arrows to change the order. Right-click to duplicate a column, set it to NULL, delete it, and more.</translation>
+    </message>
+    <message>
+        <source>上部のテーブル名を書き換えて Enter を押すと、テーブル名を変更できます。</source>
+        <translation>Edit the table name at the top and press Enter to rename the table.</translation>
+    </message>
+    <message>
+        <source>「DDL」で、CREATE 文を確認してコピーできます。「トリガー」で、トリガーの追加と削除ができます（MySQL）。</source>
+        <translation>Use “DDL” to view and copy the CREATE statement. Use “Triggers” to add and delete triggers (MySQL).</translation>
+    </message>
+    <message>
+        <source>変更は、テーブルの編集と同じようにコミットするまで保留されます。列やインデックスの削除は、データが失われるので確認が出ます。</source>
+        <translation>Changes stay pending until you commit, just like table edits. Deleting a column or an index loses data, so a confirmation appears.</translation>
+    </message>
+    <message>
+        <source>インデックス</source>
+        <translation>Indexes</translation>
+    </message>
+    <message>
+        <source>「＋ インデックス」で追加します。ダブルクリックで編集、右クリックで削除できます。</source>
+        <translation>Add one with “+ Index”. Double-click to edit, or right-click to delete.</translation>
+    </message>
+    <message>
+        <source>チェックした列が、上から順にキーになります。上下のボタンで順序を変えられます。</source>
+        <translation>The checked columns become the key, in order from the top. Use the up and down buttons to change the order.</translation>
+    </message>
+    <message>
+        <source>インポートとエクスポート</source>
+        <translation>Import and export</translation>
+    </message>
+    <message>
+        <source>エクスポート</source>
+        <translation>Export</translation>
+    </message>
+    <message>
+        <source>テーブルの右クリック、結果の「エクスポート…」、フィルターバーの「エクスポート」、データの右クリック「ページを書き出す」から書き出せます。形式は、CSV・JSON・SQL（MySQL のみ）です。</source>
+        <translation>You can export from the table right-click menu, “Export…” in the results, “Export” in the filter bar, or “Export this page” in the data right-click menu. The formats are CSV, JSON, and SQL (MySQL only).</translation>
+    </message>
+    <message>
+        <source>CSV：区切り文字・引用符・ヘッダー行・NULL の表し方・改行・文字コード（UTF-8／BOM 付き）を選べます。</source>
+        <translation>CSV: you can choose the delimiter, quote character, header row, how NULL is written, line breaks, and character encoding (UTF-8 / UTF-8 with BOM).</translation>
+    </message>
+    <message>
+        <source>列の選択：書き出す列を選べます。</source>
+        <translation>Column selection: choose which columns to export.</translation>
+    </message>
+    <message>
+        <source>複数のテーブルを選んだときは、形式を選んでから、保存先のフォルダを指定します。</source>
+        <translation>When you select several tables, choose a format first, then specify the destination folder.</translation>
+    </message>
+    <message>
+        <source>大きなデータはバックグラウンドで処理され、進行状況から中止できます。</source>
+        <translation>Large data is processed in the background, and you can cancel it from the progress display.</translation>
+    </message>
+    <message>
+        <source>インポート</source>
+        <translation>Import</translation>
+    </message>
+    <message>
+        <source>テーブルを右クリックして「インポート…」を選ぶと、CSV か SQL ファイルを取り込めます。200 行ずつ書き込み、エラーが出たときは取り込みを取り消します。</source>
+        <translation>Right-click a table and choose “Import…” to load a CSV or SQL file. Rows are written 200 at a time, and if an error occurs, the import is rolled back.</translation>
+    </message>
+    <message>
+        <source>SQL ファイルのインポート</source>
+        <translation>Importing an SQL file</translation>
+    </message>
+    <message>
+        <source>ファイルメニューの「SQL ファイルをインポート…」で、ファイル内の文を順に実行します。同じ名前のテーブルは置き換えられることがあります。途中でエラーになると、そこまでの変更は元に戻りません。</source>
+        <translation>Use “Import SQL File…” in the File menu to run the statements in a file in order. Tables with the same name may be replaced. If an error occurs partway through, the changes made up to that point are not undone.</translation>
+    </message>
+    <message>
+        <source>データベース全体のエクスポート</source>
+        <translation>Exporting an entire database</translation>
+    </message>
+    <message>
+        <source>ファイルメニューの「データベース全体をエクスポート（SQL）…」で、データベース全体を .sql ファイルに書き出します（MySQL のみ）。</source>
+        <translation>Use “Export Entire Database (SQL)…” in the File menu to write the whole database to a .sql file (MySQL only).</translation>
+    </message>
+    <message>
+        <source>ツール</source>
+        <translation>Tools</translation>
+    </message>
+    <message>
+        <source>プロセス一覧</source>
+        <translation>Process list</translation>
+    </message>
+    <message>
+        <source>ツールメニューの「プロセス一覧…」で、サーバー上で動いている処理を確認できます（SQLite 以外）。「更新」で最新にし、「2 秒ごとに自動更新」もできます。選んだ処理は「終了」で止められます。自分のセッションは終了できません。</source>
+        <translation>Use “Process List…” in the Tools menu to see what is running on the server (not available for SQLite). “Refresh” updates it, and you can also use “Auto-refresh every 2 seconds”. You can stop a selected process with “Kill”. You cannot kill your own session.</translation>
+    </message>
+    <message>
+        <source>データベース内を検索</source>
+        <translation>Search in database</translation>
+    </message>
+    <message>
+        <source>ツールメニューの「データベース内を検索…」で、文字列を含むカラムを、データベース全体から探します。「部分一致」か「完全一致」を選べます。結果をダブルクリックすると、そのカラムで絞り込んだテーブルが開きます。</source>
+        <translation>Use “Search in Database…” in the Tools menu to find columns containing a string across the whole database. Choose “Contains” or “Exact match”. Double-click a result to open the table filtered by that column.</translation>
+    </message>
+    <message>
+        <source>クイックオープン</source>
+        <translation>Quick Open</translation>
+    </message>
+    <message>
+        <source>移動メニューの「クイックオープン…」で、テーブルや保存したクエリを名前から探して開きます。↑↓で選び、Enter で開きます。</source>
+        <translation>Use “Quick Open…” in the Go menu to find and open a table or saved query by name. Choose with ↑↓ and open with Enter.</translation>
+    </message>
+    <message>
+        <source>セーフモード</source>
+        <translation>Safe mode</translation>
+    </message>
+    <message>
+        <source>SQL エディタでの操作ミスを防ぐ仕組みです。設定の「セーフモード」で選びます。</source>
+        <translation>A safeguard against mistakes in the SQL editor. Choose it with “Safe mode” in settings.</translation>
+    </message>
+    <message>
+        <source>無効：確認なしで実行します。</source>
+        <translation>Off: runs without confirmation.</translation>
+    </message>
+    <message>
+        <source>破壊的な文を確認：WHERE のない UPDATE・DELETE、DROP、TRUNCATE、ALTER ... DROP を実行する前に確認します。</source>
+        <translation>Confirm destructive statements: asks for confirmation before running UPDATE or DELETE without WHERE, DROP, TRUNCATE, and ALTER ... DROP.</translation>
+    </message>
+    <message>
+        <source>読み取り専用：SELECT・SHOW・DESCRIBE・EXPLAIN・USE・SET だけを実行できます。</source>
+        <translation>Read only: only SELECT, SHOW, DESCRIBE, EXPLAIN, USE, and SET can be run.</translation>
+    </message>
+    <message>
+        <source>セーフモードが対象にするのは、クエリタブの実行です。テーブルタブの編集とコミットには効きません。</source>
+        <translation>Safe mode applies to execution in query tabs. It does not affect editing and committing in table tabs.</translation>
+    </message>
+    <message>
+        <source>設定</source>
+        <translation>Settings</translation>
+    </message>
+    <message>
+        <source>ファイルメニューの「設定…」（または接続一覧の歯車）で開きます。変更はすぐに反映されます。</source>
+        <translation>Open it with “Settings…” in the File menu (or the gear in the Connections window). Changes take effect immediately.</translation>
+    </message>
+    <message>
+        <source>一般</source>
+        <translation>General</translation>
+    </message>
+    <message>
+        <source>言語：システムに合わせるか、言語を選びます。変更は再起動後に反映されます（「今すぐ再起動」で再起動できます）。</source>
+        <translation>Language: follow the system, or choose a language. The change takes effect after a restart (you can restart with “Restart Now”).</translation>
+    </message>
+    <message>
+        <source>テーマ：ライトかダークを選びます。表示メニューからも切り替えられます。</source>
+        <translation>Theme: choose Light or Dark. You can also switch from the View menu.</translation>
+    </message>
+    <message>
+        <source>フッターに Narumi ちゃんを表示する：フッターのキャラクターの表示と非表示を切り替えます。</source>
+        <translation>Show Narumi in the footer: shows or hides the character in the footer.</translation>
+    </message>
+    <message>
+        <source>パスワードの保存先：connections.json（既定）か、OS の資格情報ストアを選びます。切り替えると、保存済みのパスワードも移されます。</source>
+        <translation>Where to store passwords: choose connections.json (the default) or the OS credential store. When you switch, saved passwords are moved too.</translation>
+    </message>
+    <message>
+        <source>テーブル</source>
+        <translation>Table</translation>
+    </message>
+    <message>
+        <source>ページあたりの行数：100・300・500・1,000 から選びます。</source>
+        <translation>Rows per page: choose from 100, 300, 500, and 1,000.</translation>
+    </message>
+    <message>
+        <source>削除前に確認する：行を削除するときに確認を出します。</source>
+        <translation>Confirm before deleting: shows a confirmation when you delete rows.</translation>
+    </message>
+    <message>
+        <source>エディタ</source>
+        <translation>Editor</translation>
+    </message>
+    <message>
+        <source>フォントサイズ・行の折り返し・不可視文字の表示・現在の行を強調。</source>
+        <translation>Font size, line wrapping, showing invisible characters, and highlighting the current line.</translation>
+    </message>
+    <message>
+        <source>整形のインデント：スペース 2・4・8、またはタブ。</source>
+        <translation>Format indent: 2, 4, or 8 spaces, or a tab.</translation>
+    </message>
+    <message>
+        <source>クエリ結果の最大行数：クエリタブが読み込む行数の上限です。</source>
+        <translation>Maximum rows for query results: the upper limit of rows a query tab loads.</translation>
+    </message>
+    <message>
+        <source>補完を有効にする：入力中の補完候補の表示を切り替えます。</source>
+        <translation>Enable completion: turns completion suggestions while typing on or off.</translation>
+    </message>
+    <message>
+        <source>セーフモード・キーマップ・保存場所</source>
+        <translation>Safe mode, keymap, and storage location</translation>
+    </message>
+    <message>
+        <source>セーフモード：前の項目を参照してください。</source>
+        <translation>Safe mode: see the previous section.</translation>
+    </message>
+    <message>
+        <source>キーマップ：すべてのコマンドとショートカットの一覧です（表示のみで、変更はできません）。</source>
+        <translation>Keymap: a list of all commands and shortcuts (view only; it cannot be changed).</translation>
+    </message>
+    <message>
+        <source>保存場所：接続・保存したクエリ・設定のファイルの場所を開けます。</source>
+        <translation>Storage location: opens the folder of the connections, saved queries, and settings files.</translation>
+    </message>
+    <message>
+        <source>表示メニュー</source>
+        <translation>View menu</translation>
+    </message>
+    <message>
+        <source>表示メニューで、テーマの切り替えと、左ペイン・右ペイン・コンソールの表示／非表示を切り替えられます。</source>
+        <translation>In the View menu, you can switch the theme and show or hide the left pane, right pane, and console.</translation>
+    </message>
+    <message>
+        <source>ショートカット一覧</source>
+        <translation>Shortcuts</translation>
+    </message>
+    <message>
+        <source>表示は、お使いの OS に合わせています。ここに載っていないコマンドは、設定の「キーマップ」で確認できます。</source>
+        <translation>Keys are shown for your OS. Commands not listed here can be found in “Keymap” in settings.</translation>
+    </message>
+    <message>
+        <source>全般</source>
+        <translation>General</translation>
+    </message>
+    <message>
+        <source>新規接続</source>
+        <translation>New connection</translation>
+    </message>
+    <message>
+        <source>新規クエリタブ</source>
+        <translation>New query tab</translation>
+    </message>
+    <message>
+        <source>SQL を別名で保存</source>
+        <translation>Save SQL as</translation>
+    </message>
+    <message>
+        <source>変更をコミット</source>
+        <translation>Commit changes</translation>
+    </message>
+    <message>
+        <source>タブを閉じる（タブがないときはウィンドウを閉じる）</source>
+        <translation>Close tab (closes the window when there are no tabs)</translation>
+    </message>
+    <message>
+        <source>ウィンドウを閉じる</source>
+        <translation>Close window</translation>
+    </message>
+    <message>
+        <source>カーソル位置の文を実行</source>
+        <translation>Run statement at cursor</translation>
+    </message>
+    <message>
+        <source>すべて実行</source>
+        <translation>Run all</translation>
+    </message>
+    <message>
+        <source>検索</source>
+        <translation>Find</translation>
+    </message>
+    <message>
+        <source>置換</source>
+        <translation>Replace</translation>
+    </message>
+    <message>
+        <source>フィルターの表示／非表示</source>
+        <translation>Show / hide filter</translation>
+    </message>
+    <message>
+        <source>条件を追加</source>
+        <translation>Add condition</translation>
+    </message>
+    <message>
+        <source>条件を削除</source>
+        <translation>Remove condition</translation>
+    </message>
+    <message>
+        <source>条件をすべて適用</source>
+        <translation>Apply all conditions</translation>
+    </message>
+    <message>
+        <source>行を複製</source>
+        <translation>Duplicate row</translation>
+    </message>
+    <message>
+        <source>行を削除</source>
+        <translation>Delete row</translation>
+    </message>
+    <message>
+        <source>左ペイン・接続一覧</source>
+        <translation>Left pane and Connections</translation>
+    </message>
+    <message>
+        <source>名前を変更</source>
+        <translation>Rename</translation>
+    </message>
+    <message>
+        <source>テーブルを削除（左ペイン）</source>
+        <translation>Delete table (left pane)</translation>
+    </message>
+    <message>
+        <source>フィルターを消す（接続一覧）</source>
+        <translation>Clear filter (Connections)</translation>
+    </message>
+    <message>
+        <source>困ったときは</source>
+        <translation>Troubleshooting</translation>
+    </message>
+    <message>
+        <source>編集したのに、データベースに反映されない</source>
+        <translation>I edited a table, but the database did not change</translation>
+    </message>
+    <message>
+        <source>テーブルの編集は、コミットするまで書き込まれません。ツールバーの「変更をコミット」を押してください。</source>
+        <translation>Table edits are not written until you commit them. Click “Commit Changes” in the toolbar.</translation>
+    </message>
+    <message>
+        <source>結果が途中までしか出ない</source>
+        <translation>Results are cut off partway</translation>
+    </message>
+    <message>
+        <source>クエリタブには結果の最大行数があります。SQL エディタのツールバーか設定で、上限を変えてください。結果のエクスポートでは、再実行してすべて書き出せます。</source>
+        <translation>Query tabs have a maximum number of result rows. Change the limit in the SQL editor toolbar or in settings. When exporting results, you can run the query again and export everything.</translation>
+    </message>
+    <message>
+        <source>接続できない</source>
+        <translation>I cannot connect</translation>
+    </message>
+    <message>
+        <source>接続の編集画面の「テスト」で、エラーの内容を確認できます。ホスト・ポート・ユーザー・パスワードのほか、SSL モードと SSH の設定も見直してください。</source>
+        <translation>Click “Test” in the connection edit screen to see the error. Besides the host, port, user, and password, also check the SSL mode and SSH settings.</translation>
+    </message>
+    <message>
+        <source>本番環境を誤って操作したくない</source>
+        <translation>I want to avoid accidents in production</translation>
+    </message>
+    <message>
+        <source>接続のラベルを Production にすると、ステータスバーと一覧に目立つ色で表示されます。あわせて、設定のセーフモードを「破壊的な文を確認」か「読み取り専用」にすると安心です。</source>
+        <translation>If you set the connection label to Production, it is shown in a prominent color in the status bar and the list. It is also safer to set Safe mode in settings to “Confirm destructive statements” or “Read only”.</translation>
+    </message>
+    <message>
+        <source>言語を変えたい</source>
+        <translation>I want to change the language</translation>
+    </message>
+    <message>
+        <source>設定の「一般」で言語を選び、再起動してください。</source>
+        <translation>Choose a language in “General” settings and restart.</translation>
+    </message>
+    <message>
+        <source>ヘルプを検索</source>
+        <translation>Search help</translation>
+    </message>
+    <message>
+        <source>一致する項目はありません</source>
+        <translation>No matching items</translation>
     </message>
 </context>
 <context>
@@ -1035,7 +1939,7 @@ ERROR %4: %5
     </message>
     <message>
         <source>「%1」という名前のテーブルは既にあります。</source>
-        <translation>A table named "%1" already exists.</translation>
+        <translation>A table named &quot;%1&quot; already exists.</translation>
     </message>
     <message>
         <source>固定済み</source>
@@ -1206,7 +2110,7 @@ Updated: %8</translation>
         <translation>Save…</translation>
     </message>
     <message>
-        <source>4 行　9 ms</source>
+        <source>4 行&#x3000;9 ms</source>
         <translation>Rows: 4 · 9 ms</translation>
     </message>
     <message>
@@ -1728,7 +2632,7 @@ TLS: %2</translation>
     </message>
     <message>
         <source>このサーバーの認証方式（%1）には対応していません。</source>
-        <translation>This server's authentication method (%1) is not supported.</translation>
+        <translation>This server&apos;s authentication method (%1) is not supported.</translation>
     </message>
     <message>
         <source>認証の途中でサーバーとの接続が切れました。</source>
@@ -1736,11 +2640,11 @@ TLS: %2</translation>
     </message>
     <message>
         <source>サーバーの SCRAM 応答が正しくありません。</source>
-        <translation>The server's SCRAM response is invalid.</translation>
+        <translation>The server&apos;s SCRAM response is invalid.</translation>
     </message>
     <message>
         <source>サーバーの SCRAM 署名が一致しません。</source>
-        <translation>The server's SCRAM signature does not match.</translation>
+        <translation>The server&apos;s SCRAM signature does not match.</translation>
     </message>
     <message>
         <source>Lost connection to server</source>
@@ -1924,7 +2828,7 @@ TLS: %2</translation>
     </message>
     <message>
         <source>connections.json には平文で保存します（読み書きできるのは所有者だけです）。資格情報ストアは macOS のキーチェーン、Windows の資格情報マネージャー、Linux の Secret Service です。切り替えると、保存済みのパスワードをすべて移します。署名のないビルドでは、macOS がキーチェーンへのアクセス許可を求めることがあります。</source>
-        <translation>connections.json stores passwords in plain text (only the file's owner can read or write it). The credential store is the Keychain on macOS, Credential Manager on Windows, and Secret Service on Linux. Switching moves all saved passwords. With unsigned builds, macOS may ask for permission to access the Keychain.</translation>
+        <translation>connections.json stores passwords in plain text (only the file&apos;s owner can read or write it). The credential store is the Keychain on macOS, Credential Manager on Windows, and Secret Service on Linux. Switching moves all saved passwords. With unsigned builds, macOS may ask for permission to access the Keychain.</translation>
     </message>
     <message>
         <source>再起動できません</source>
@@ -2125,11 +3029,11 @@ TLS: %2</translation>
         <translation>Running…</translation>
     </message>
     <message>
-        <source>エラー　%1 ms</source>
+        <source>エラー&#x3000;%1 ms</source>
         <translation>Error · %1 ms</translation>
     </message>
     <message>
-        <source>%1 行　%2 ms</source>
+        <source>%1 行&#x3000;%2 ms</source>
         <translation>Rows: %1 · %2 ms</translation>
     </message>
     <message>
@@ -2137,7 +3041,7 @@ TLS: %2</translation>
         <translation>Rows affected: %1</translation>
     </message>
     <message>
-        <source>%1　%2 ms</source>
+        <source>%1&#x3000;%2 ms</source>
         <translation>%1 · %2 ms</translation>
     </message>
     <message>
@@ -2157,7 +3061,7 @@ TLS: %2</translation>
         <translation>Cannot Export</translation>
     </message>
     <message>
-        <source>先頭 %L1 行を表示しています（結果はそれより多くあります）　%2 ms</source>
+        <source>先頭 %L1 行を表示しています（結果はそれより多くあります）&#x3000;%2 ms</source>
         <translation>Showing the first %L1 rows (the result has more) · %2 ms</translation>
     </message>
     <message>
@@ -2613,7 +3517,7 @@ To export every row, MAGE runs this statement again.</translation>
         <translation>SQL</translation>
     </message>
     <message>
-        <source>表示: Ctrl+F　追加: Ctrl+I　削除: Ctrl+Shift+I　すべて適用: Ctrl+Enter　上へ: Ctrl+↑　下へ: Ctrl+↓</source>
+        <source>表示: Ctrl+F&#x3000;追加: Ctrl+I&#x3000;削除: Ctrl+Shift+I&#x3000;すべて適用: Ctrl+Enter&#x3000;上へ: Ctrl+↑&#x3000;下へ: Ctrl+↓</source>
         <translation>Show: Ctrl+F · Add: Ctrl+I · Remove: Ctrl+Shift+I · Apply all: Ctrl+Enter · Up: Ctrl+↑ · Down: Ctrl+↓</translation>
     </message>
     <message>
@@ -2958,7 +3862,7 @@ Nothing changes in the database until you commit.</translation>
     </message>
     <message>
         <source>トリガー「%1」を削除しますか？</source>
-        <translation>Delete trigger "%1"?</translation>
+        <translation>Delete trigger &quot;%1&quot;?</translation>
     </message>
     <message>
         <source>この操作は元に戻せません。</source>
@@ -2977,7 +3881,7 @@ Nothing changes in the database until you commit.</translation>
         <translation>Event</translation>
     </message>
     <message>
-        <source>エンジン: %1　AUTO_INCREMENT: %2　推定行数: %3　作成日時: %4</source>
+        <source>エンジン: %1&#x3000;AUTO_INCREMENT: %2&#x3000;推定行数: %3&#x3000;作成日時: %4</source>
         <translation>Engine: %1  AUTO_INCREMENT: %2  Estimated rows: %3  Created: %4</translation>
     </message>
     <message>

@@ -3330,20 +3330,49 @@ private slots:
         }
     }
 
-    void helpListsTheRunKeysInTheirNativeNames()
+    void helpGuidesEveryFeatureInNativeKeyNames()
+    {
+        const QStringList titles = HelpDialog::topicTitles();
+        QVERIFY(titles.contains("SQL エディタ"));
+        QVERIFY(titles.contains("ショートカット一覧"));
+        for (int i = 0; i < titles.size(); ++i)
+            QVERIFY2(HelpDialog::topicHtml(i).contains("<h2>"), qPrintable(titles.at(i)));
+        QVERIFY(HelpDialog::topicHtml(titles.size()).isEmpty());
+
+        const QString shortcuts = HelpDialog::topicHtml(int(titles.indexOf("ショートカット一覧")));
+        for (const QKeySequence &key : {QKeySequence(Qt::CTRL | Qt::Key_K), QKeySequence(Qt::CTRL | Qt::Key_Return),
+                                        QKeySequence(QKeySequence::Save), QKeySequence(Qt::Key_F2)})
+            QVERIFY2(shortcuts.contains(key.toString(QKeySequence::NativeText)), qPrintable(key.toString()));
+    }
+
+    void helpDialogListsTopicsAndSearches()
     {
         for (Theme::Mode mode : {Theme::Mode::Light, Theme::Mode::Dark}) {
             Theme::instance().apply(mode);
             HelpDialog help;
             help.show();
             QCOMPARE(help.windowTitle(), QString("使い方"));
-            const QString text = child<QTextBrowser>(&help, "helpText")->toPlainText();
-            QVERIFY2(text.contains(QKeySequence(Qt::CTRL | Qt::Key_K).toString(QKeySequence::NativeText)),
-                     qPrintable(text));
-            QVERIFY(text.contains(QKeySequence(Qt::CTRL | Qt::Key_Return).toString(QKeySequence::NativeText)));
-            QVERIFY(text.contains("カーソル位置の文を実行する"));
-            QVERIFY(text.contains("Narumi"));
+            auto *topics = child<QListWidget>(&help, "helpTopics");
+            auto *text = child<QTextBrowser>(&help, "helpText");
+            auto *search = child<QLineEdit>(&help, "helpSearch");
+            QCOMPARE(topics->count(), HelpDialog::topicTitles().size());
+            QVERIFY(topics->currentItem());
+            QVERIFY(text->toPlainText().contains("基本の流れ"));
+
+            topics->setCurrentRow(int(HelpDialog::topicTitles().indexOf("SQL エディタ")));
+            QVERIFY(text->toPlainText().contains("カーソル位置の文を実行する"));
             shot(&help, mode == Theme::Mode::Dark ? "shell-help-dark" : "shell-help-light");
+
+            QTest::keyClicks(search, "Narumi");
+            int visible = 0;
+            for (int row = 0; row < topics->count(); ++row)
+                visible += !topics->item(row)->isHidden();
+            QVERIFY(visible >= 1 && visible < topics->count());
+            QVERIFY(!topics->currentItem()->isHidden());
+            search->setText("該当しない言葉ですよ");
+            QVERIFY(text->toPlainText().contains("一致する項目はありません"));
+            search->clear();
+            QCOMPARE(topics->currentItem()->isHidden(), false);
         }
     }
 
